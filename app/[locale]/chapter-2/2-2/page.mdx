@@ -1,0 +1,19 @@
+---
+title: 'Building a model'
+chapter: 2
+section: '2.2'
+slug: 'chapter-2/2-2'
+prev: 'chapter-2/2-1'
+next: 'chapter-2/2-3'
+---
+
+## 2.2 Building a model
+
+Building a Bayesian model step by step, using the globe-tossing example. From a prior to a posterior through the likelihood.
+
+<CodeRunner
+  code={`p_grid <- seq(from = 0, to = 1, length.out = 20)
+posterior <- dbinom(6, size = 9, prob = p_grid)
+posterior <- posterior / sum(posterior)`}
+  caption="R code 2.2"
+/>

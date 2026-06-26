@@ -1,0 +1,26 @@
+---
+title: 'Example: Multilevel tadpoles'
+chapter: 12
+section: '12.1'
+slug: 'chapter-12/12-1'
+prev: 'chapter-11/11-5'
+next: 'chapter-12/12-2'
+---
+
+## 12.1 Example: Multilevel tadpoles
+
+Example: Multilevel tadpoles — an introduction to varying intercepts with the tadpole data.
+
+<CodeRunner
+  code={`m12.1 <- map2stan(
+  alist(
+    survival ~ dbinom(density, p),
+    logit(p) <- a + g_tank[tank],
+    a ~ dnorm(0, 5),
+    g_tank[tank] ~ dnorm(0, sigma_tank),
+    sigma_tank ~ dcauchy(0, 1)
+  ),
+  data = d
+)`}
+  caption="R code 12.1"
+/>

@@ -1,0 +1,25 @@
+---
+title: 'Binomial regression'
+chapter: 10
+section: '10.1'
+slug: 'chapter-10/10-1'
+prev: 'chapter-9/9-4'
+next: 'chapter-10/10-2'
+---
+
+## 10.1 Binomial regression
+
+Binomial regression — modeling binary and binomial outcomes with logit links.
+
+<CodeRunner
+  code={`m10.2 <- map2stan(
+  alist(
+    pulled_left ~ dbinom(1, p),
+    logit(p) <- a + bp * prosoc_left,
+    a ~ dnorm(0, 10),
+    bp ~ dnorm(0, 10)
+  ),
+  data = d
+)`}
+  caption="R code 10.1"
+/>

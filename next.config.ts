@@ -1,4 +1,6 @@
 import createMDX from '@next/mdx'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
@@ -15,8 +17,8 @@ const nextConfig: NextConfig = {
 
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [import('remark-math')],
-    rehypePlugins: [import('rehype-katex')],
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
   },
 })
 

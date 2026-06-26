@@ -1,0 +1,26 @@
+---
+title: 'Adding a predictor'
+chapter: 4
+section: '4.4'
+slug: 'chapter-4/4-4'
+prev: 'chapter-4/4-3'
+next: 'chapter-4/4-5'
+---
+
+## 4.4 Adding a predictor
+
+Adding a predictor variable to the model — from a single-parameter model to a linear regression with a slope.
+
+<CodeRunner
+  code={`m4.3 <- quap(
+  alist(
+    height ~ dnorm(mu, sigma),
+    mu <- a + b * weight,
+    a ~ dnorm(178, 20),
+    b ~ dlnorm(0, 1),
+    sigma ~ dunif(0, 50)
+  ),
+  data = d
+)`}
+  caption="R code 4.4"
+/>

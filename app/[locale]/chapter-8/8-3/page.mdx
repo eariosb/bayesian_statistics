@@ -1,0 +1,29 @@
+---
+title: 'Easy HMC: map2stan'
+chapter: 8
+section: '8.3'
+slug: 'chapter-8/8-3'
+prev: 'chapter-8/8-2'
+next: 'chapter-8/8-4'
+---
+
+## 8.3 Easy HMC: map2stan
+
+Easy HMC using map2stan — Hamiltonian Monte Carlo with the rethinking package.
+
+<CodeRunner
+  code={`m8.1 <- map2stan(
+  alist(
+    height ~ dnorm(mu, sigma),
+    mu <- a + b * weight,
+    a ~ dnorm(178, 100),
+    b ~ dnorm(0, 10),
+    sigma ~ dcauchy(0, 2)
+  ),
+  data = d,
+  warmup = 1000,
+  iter = 4000,
+  chains = 4
+)`}
+  caption="R code 8.3"
+/>
