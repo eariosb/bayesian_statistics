@@ -1,6 +1,7 @@
 import { ChapterList } from '@/components/Navigation/ChapterList'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { LanguageToggle } from '@/components/LanguageToggle'
+import { MobileSidebar } from '@/components/Layout/MobileSidebar'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/types'
 import { getDictionary } from '@/lib/i18n/dictionaries'
@@ -15,8 +16,15 @@ export function MainLayout({ locale, children }: MainLayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg/95 px-lg backdrop-blur">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-md focus:top-md focus:z-50 focus:rounded-md focus:bg-accent focus:px-md focus:py-sm focus:text-white"
+      >
+        Skip to content
+      </a>
+      <header className="bg-bg/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border px-md backdrop-blur lg:px-lg">
         <div className="flex items-center gap-md">
+          <MobileSidebar locale={locale} />
           <span className="text-sm font-semibold text-text">
             Statistical Rethinking
           </span>
@@ -29,13 +37,16 @@ export function MainLayout({ locale, children }: MainLayoutProps) {
 
       <div className="flex flex-1">
         <aside
-          className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-sidebar shrink-0 border-r border-border lg:block"
+          className="w-sidebar sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-y-auto border-r border-border lg:block"
           aria-label={dict.tableOfContents}
         >
           <ChapterList locale={locale} />
         </aside>
 
-        <main className="flex-1 px-lg py-xl">
+        <main
+          id="main-content"
+          className="flex-1 px-md py-lg lg:px-lg lg:py-xl"
+        >
           <div className="mx-auto max-w-content">{children}</div>
         </main>
       </div>
