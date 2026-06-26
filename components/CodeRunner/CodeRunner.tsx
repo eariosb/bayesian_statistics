@@ -1,61 +1,79 @@
 'use client'
 
-import { useState } from 'react'
-import { Play, ChevronDown, ChevronRight, AlertCircle } from 'lucide-react'
+import { useState, useCallback } from 'react'
+import {
+  Play,
+  ChevronDown,
+  ChevronRight,
+  AlertCircle,
+  RotateCcw,
+} from 'lucide-react'
 import { Spinner } from '@/components/UI/Spinner'
 import { cn } from '@/lib/utils/cn'
+import { useWebR } from '@/lib/hooks/useWebR'
 import type { CodeRunnerProps } from '@/types'
 
 export function CodeRunner({ code, caption }: CodeRunnerProps) {
-  const [expanded, setExpanded] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [expanded, setExpanded] = useState(true)
   const [output, setOutput] = useState('')
   const [image, setImage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [hasRun, setHasRun] = useState(false)
+  const { evalR, isLoading } = useWebR()
 
-  const runCode = async () => {
-    setLoading(true)
+  const runCode = useCallback(async () => {
     setOutput('')
     setImage(null)
     setError(null)
+    setHasRun(false)
 
-    try {
-      const { WebR } = await import('webr')
-      const webr = new WebR()
-      await webr.init()
-
-      const result = (await webr.evalR(
-        `capture.output({
-          tmp_png <- tempfile(fileext = ".png")
-          png(tmp_png, width = 600, height = 400)
+    const wrappedCode = `
+      tmp_png <- tempfile(fileext = ".png")
+      png(tmp_png, width = 600, height = 400)
+      ${code}
+      dev.off()
+      result_text <- capture.output({
+        tryCatch({
           ${code}
-          dev.off()
-          if (file.exists(tmp_png)) {
-            library(base64enc)
-            base64encode(tmp_png)
-          } else {
-            ""
-          }
-        })`
-      )) as unknown
-
-      const resultStr = String(result)
-      const lines = resultStr.split('\n')
-      const base64Match = lines.find((l) => /^[A-Za-z0-9+/=]{100,}$/.test(l))
-
-      setOutput(resultStr)
-      if (base64Match) {
-        setImage(`data:image/png;base64,${base64Match}`)
+        }, error = function(e) cat("Error:", e$message, "\\n"))
+      })
+      img_data <- ""
+      if (file.exists(tmp_png) && file.info(tmp_png)$size > 0) {
+        library(base64enc)
+        img_data <- paste(base64encode(tmp_png), collapse = "")
       }
+      list(result_text, img_data)
+    `
+
+    const { output: result, error: err } = await evalR(wrappedCode)
+
+    if (err) {
+      setError(err)
       setHasRun(true)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error executing code')
-      setHasRun(true)
-    } finally {
-      setLoading(false)
+      return
     }
-  }
+
+    const lines = result.split('\n')
+    const base64Match = lines.find((l) => /^[A-Za-z0-9+/=]{100,}$/.test(l))
+
+    const textOutput = lines
+      .filter((l) => !/^[A-Za-z0-9+/=]{100,}$/.test(l))
+      .join('\n')
+      .trim()
+
+    setOutput(textOutput || 'Code executed (no output)')
+    if (base64Match) {
+      setImage(`data:image/png;base64,${base64Match}`)
+    }
+    setHasRun(true)
+  }, [code, evalR])
+
+  const reset = useCallback(() => {
+    setOutput('')
+    setImage(null)
+    setError(null)
+    setHasRun(false)
+  }, [])
 
   return (
     <div className="my-6 overflow-hidden rounded-lg border border-border shadow-soft">
@@ -65,35 +83,42 @@ export function CodeRunner({ code, caption }: CodeRunnerProps) {
           className="flex min-h-[36px] items-center gap-1 text-sm font-medium text-text-secondary hover:text-text"
           aria-expanded={expanded}
         >
-          {expanded ? (
-            <ChevronDown size={14} />
-          ) : (
-            <ChevronRight size={14} />
-          )}
+          {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
           <span>{caption || 'R Code'}</span>
         </button>
-        <button
-          onClick={runCode}
-          disabled={loading}
-          className={cn(
-            'flex min-h-[36px] items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium',
-            'bg-accent text-white hover:bg-accent-hover',
-            'disabled:opacity-50',
-            'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+        <div className="flex items-center gap-sm">
+          {hasRun && (
+            <button
+              onClick={reset}
+              className="flex min-h-[36px] items-center gap-1 rounded-md px-2 py-1 text-xs text-text-secondary hover:text-text"
+              aria-label="Reset output"
+            >
+              <RotateCcw size={12} />
+            </button>
           )}
-        >
-          {loading ? (
-            <>
-              <Spinner size={12} />
-              <span>Running…</span>
-            </>
-          ) : (
-            <>
-              <Play size={12} />
-              <span>Run</span>
-            </>
-          )}
-        </button>
+          <button
+            onClick={runCode}
+            disabled={isLoading}
+            className={cn(
+              'flex min-h-[36px] items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium',
+              'bg-accent text-white hover:bg-accent-hover',
+              'disabled:opacity-50',
+              'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+            )}
+          >
+            {isLoading ? (
+              <>
+                <Spinner size={12} />
+                <span>Running…</span>
+              </>
+            ) : (
+              <>
+                <Play size={12} />
+                <span>Run</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {expanded && (
@@ -122,17 +147,14 @@ export function CodeRunner({ code, caption }: CodeRunnerProps) {
 
       {image && (
         <div className="flex justify-center border-t border-border bg-bg p-md">
-          <img
-            src={image}
-            alt="R plot output"
-            className="h-auto max-w-full"
-          />
+          <img src={image} alt="R plot output" className="h-auto max-w-full" />
         </div>
       )}
 
-      {!hasRun && !loading && !expanded && (
+      {!hasRun && !isLoading && !output && (
         <div className="px-md py-sm text-xs text-text-secondary">
-          Click to expand and run the code
+          Click <strong>Run</strong> to execute this code in your browser with
+          WebR
         </div>
       )}
     </div>
