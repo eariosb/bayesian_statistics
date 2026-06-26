@@ -8,22 +8,17 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }) {
-  void params.then((p) => {
-    if (!locales.includes(p.locale as Locale)) {
-      notFound()
-    }
-  })
+  const { locale: localeParam } = await params
+  if (!locales.includes(localeParam as Locale)) {
+    notFound()
+  }
 
-  return (
-    <MainLayout locale={'en' as Locale}>
-      {children}
-    </MainLayout>
-  )
+  return <MainLayout locale={localeParam as Locale}>{children}</MainLayout>
 }

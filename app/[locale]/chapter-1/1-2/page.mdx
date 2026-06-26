@@ -2,6 +2,26 @@
 
 A common misconception is that science proceeds by falsifying hypotheses. But a hypothesis is not a model, and a model is not a hypothesis. Falsifying a model is not the same as falsifying the idea behind it. This section argues for a more humble and nuanced approach to scientific inference, one that treats models as working tools rather than oracles.
 
+<MathBlock>
+
+$$\text{model} \neq \text{hypothesis}, \quad \text{falsify model} \neq \text{falsify idea}$$
+
+</MathBlock>
+
 ### Core idea
 
 Popperian falsification is a useful ideal, but it is rarely operational in practice. A model is a collection of assumptions, and many different models can embody the same scientific idea. When a model fails, we can repair the model without abandoning the idea. The lesson is humility: we should treat models as provisional tools that help us learn from data, not as final proofs or oracles.
+
+### R example
+
+<CodeRunner
+  code={`# A model is not a hypothesis. Falsifying a model does not falsify the idea.
+# Example: Newtonian mechanics is "wrong" but still useful for predicting orbits.
+# Similarly, a statistical model can be wrong but still informative.
+plot(1:10, type = "l", main = "Models are tools, not truths")`}
+  caption="R code 1.2"
+/>
+
+### What the code does
+
+This simple plot illustrates that models are tools, not truths. A model can be wrong in its details yet still capture useful patterns. The lesson is that we should not abandon a scientific idea just because a particular model of it fails. Instead, we should build better models.

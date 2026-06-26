@@ -2,6 +2,12 @@
 
 Ordinary least squares and the lm function provide a fast and widely used frequentist approach to linear regression. This section shows how the Bayesian analogue relates to OLS and when the two approaches agree.
 
+<MathBlock>
+
+$$\hat{\beta}_{\text{OLS}} = (X^T X)^{-1} X^T y$$
+
+</MathBlock>
+
 ### Core idea
 
 Ordinary least squares finds the line that minimizes the sum of squared residuals. It is fast and widely used, but it assumes a single best fit rather than a posterior distribution. The Bayesian analogue with flat priors gives similar point estimates but also provides uncertainty and lets us incorporate prior information when it is available.

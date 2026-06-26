@@ -2,6 +2,12 @@
 
 The UC Berkeley admission data illustrate how varying slopes can reveal or remove apparent associations. A model with varying slopes by department shows how the relationship between gender and admission varies across departments.
 
+<MathBlock>
+
+$$\text{logit}(p_{ij}) = \alpha_{\text{dept}[j]} + \beta_{\text{dept}[j]} \cdot \text{male}_i$$
+
+</MathBlock>
+
 ### Core idea
 
 The UC Berkeley admission data are a classic example of Simpson's paradox. In the aggregate data, women appear less likely to be admitted. Within departments, the pattern often reverses or disappears. A varying slopes model by department can reveal how the gender-admission association varies across fields.

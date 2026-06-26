@@ -282,6 +282,8 @@ const sectionDescriptionsEs: Record<string, string> = {
 }
 
 const exampleCodeBlocks: Record<string, string> = {
+  '1.2':
+    '# A model is not a hypothesis. Falsifying a model does not falsify the idea.\n# Example: Newtonian mechanics is "wrong" but still useful for predicting orbits.\n# Similarly, a statistical model can be wrong but still informative.\nplot(1:10, type = "l", main = "Models are tools, not truths")',
   '1.3':
     'library(rethinking)\n# The three tools are used together in every model.\n# Here we load the package that implements them.',
   '2.1': 'sum(dbinom(6:8, size = 9, prob = 0.5))',
@@ -378,6 +380,8 @@ const exampleCodeBlocks: Record<string, string> = {
 const mathFormulas: Record<string, string> = {
   '1.1':
     '$$\\text{model} + \\text{data} \\rightarrow \\text{posterior} \\rightarrow \\text{decision}$$',
+  '1.2':
+    '$$\\text{model} \\neq \\text{hypothesis}, \\quad \\text{falsify model} \\neq \\text{falsify idea}$$',
   '1.3':
     '$$\\underbrace{p(\\theta|D)}_{\\text{posterior}} \\propto \\underbrace{p(D|\\theta)}_{\\text{likelihood}} \\underbrace{p(\\theta)}_{\\text{prior}}$$',
   '2.1': '$$P(H|D) = \\frac{P(D|H) \\cdot P(H)}{P(D)}$$',
@@ -406,6 +410,7 @@ const mathFormulas: Record<string, string> = {
   '5.3':
     '$$\\text{SE}(\\hat{\\beta}) \\nearrow \\quad \\text{as} \\quad \\text{cor}(X_1, X_2) \\nearrow 1$$',
   '5.4': '$$\\mu_i = \\alpha_{\\text{group}[i]} + \\beta x_i$$',
+  '5.5': '$$\\hat{\\beta}_{\\text{OLS}} = (X^T X)^{-1} X^T y$$',
   '6.1':
     '$$\\text{Training deviance} < \\text{Test deviance} \\quad \\text{(overfitting)}$$',
   '6.2': '$$H(p) = -\\sum_{i} p_i \\log p_i$$',
@@ -418,6 +423,7 @@ const mathFormulas: Record<string, string> = {
   '7.2': '$$\\frac{\\partial \\mu}{\\partial x} = \\beta_1 + \\beta_3 z$$',
   '7.3':
     '$$\\mu_i = \\alpha + \\beta_x x_i + \\beta_z z_i + \\beta_{xz} x_i z_i$$',
+  '7.4': '$$y \\sim x * z \\equiv y \\sim x + z + x:z$$',
   '8.1': "$$\\pi_{t+1}(x) = \\int T(x|x') \\pi_t(x') \\ dx'$$",
   '8.2': '$$p(\\theta | D) = \\frac{p(D|\\theta) \\cdot p(\\theta)}{p(D)}$$',
   '8.3':
@@ -447,6 +453,10 @@ const mathFormulas: Record<string, string> = {
     '$$\\tilde{y}_{j} \\sim \\int p(\\tilde{y}_j | \\theta_j) \\ p(\\theta_j | D) \\ d\\theta_j$$',
   '13.1':
     '$$\\begin{pmatrix} \\gamma_j \\\\ \\beta_j \\end{pmatrix} \\sim \\text{MVNormal}\\left(\\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} \\sigma_\\gamma^2 & \\rho\\sigma_\\gamma\\sigma_\\beta \\\\ \\rho\\sigma_\\gamma\\sigma_\\beta & \\sigma_\\beta^2 \\end{pmatrix}\\right)$$',
+  '13.2':
+    '$$\\text{logit}(p_{ij}) = \\alpha_{\\text{dept}[j]} + \\beta_{\\text{dept}[j]} \\cdot \\text{male}_i$$',
+  '13.3':
+    '$$\\text{logit}(p_i) = \\alpha + \\beta_{\\text{treat}[i]} + \\alpha_{\\text{actor}[i]} + \\alpha_{\\text{block}[i]}$$',
   '13.4':
     "$$\\text{Cov}(f(x), f(x')) = \\sigma^2 \\exp\\left(-\\frac{(x-x')^2}{2\\ell^2}\\right)$$",
   '14.1':
@@ -560,9 +570,63 @@ const theoryBlocks: Record<string, string> = {
     'Measurement error in predictors attenuates estimated associations. A Bayesian model treats the true predictor values as latent variables. The observed values are noisy measurements of the true values. The model estimates the true values and the regression parameters simultaneously, propagating the uncertainty.',
   '14.2':
     'Missing data are not merely a nuisance; they are a modeling opportunity. Bayesian models can impute missing values inside the model by treating them as additional parameters. This is multiple imputation within the posterior, and it naturally accounts for the uncertainty in the imputed values when estimating the parameters of interest.',
+  '1.4':
+    'Chapter 1 reminds us that statistical models are golems: powerful but mindless. The three tools of golem engineering — Bayesian inference, multilevel models, and information criteria — provide a coherent framework for building, critiquing, and comparing models. The rest of the book develops each tool in depth.',
+  '2.5':
+    'Chapter 2 establishes the distinction between the small world of the model and the large world of reality. The small world is the mathematical model we build; the large world is the complex reality we hope to understand. Bayesian inference bridges the two by updating the small world in light of data from the large world.',
+  '2.6':
+    'The practice problems for Chapter 2 reinforce the garden of forking data and the mechanics of Bayesian updating. They ask you to compute posteriors by hand, explore the effect of different priors, and compare grid approximation to analytical solutions.',
+  '3.4':
+    'Chapter 3 shows that sampling is the universal solvent of Bayesian computation. Once you can draw samples from the posterior, every question about parameters becomes an empirical question: compute the function on the sample and take the average. This unifies intervals, predictions, and model comparison.',
+  '3.5':
+    'The practice problems for Chapter 3 ask you to sample from posteriors, compute credible intervals, and simulate posterior predictive distributions. They emphasize that the posterior is a distribution, not a point, and that summaries should preserve uncertainty.',
+  '4.6':
+    'Chapter 4 introduces the linear model, the workhorse of statistics. The Gaussian distribution provides the likelihood, and the linear predictor captures the relationship between predictors and outcome. The key lessons are: choose priors carefully, interpret coefficients in context, and check the model with posterior predictive simulations.',
+  '4.7':
+    'The practice problems for Chapter 4 ask you to fit linear and polynomial regressions, interpret posterior intervals, and compare models with different predictors. They reinforce the importance of prior predictive checks and the dangers of overfitting with high-degree polynomials.',
+  '5.6':
+    'Chapter 5 warns that multiple regression is not a magic wand. Adding variables can reveal, mask, or distort associations. The key is to reason about causal structure, not just statistical significance. Multicollinearity, post-treatment bias, and confounding are all consequences of ignoring the causal graph.',
+  '5.7':
+    'The practice problems for Chapter 5 ask you to fit multivariate regressions, diagnose multicollinearity, and explore the effect of adding or removing variables. They reinforce the lesson that model specification should be guided by causal reasoning, not by automated variable selection.',
+  '6.6':
+    'Chapter 6 introduces the information-theoretic foundation of model comparison. Overfitting is the central disease, regularization is the cure, and information criteria are the diagnostic. WAIC and PSIS estimate out-of-sample performance without leaving the sample, making them practical tools for everyday modeling.',
+  '6.7':
+    'The practice problems for Chapter 6 ask you to compute WAIC for several models, compare them, and perform model averaging. They reinforce the idea that model comparison is not about finding the true model but about finding the model that predicts best.',
+  '7.5':
+    'Chapter 7 shows that interactions are essential for capturing context-dependent effects. An interaction means that the effect of one variable depends on another. Without interactions, the model assumes uniform effects, which is rarely realistic. The key is to specify interactions based on theory, not just significance.',
+  '7.6':
+    'The practice problems for Chapter 7 ask you to fit models with interactions, interpret the coefficients, and visualize the predicted effects. They reinforce the symmetry of interactions and the importance of plotting predictions at multiple values of the moderator.',
+  '8.5':
+    'Chapter 8 demystifies MCMC. The key insight is that a Markov chain can sample from any distribution, including a posterior, without knowing its normalizing constant. HMC makes this efficient by using the gradient. Diagnostics like R-hat and effective sample size tell us when the chain has converged.',
+  '8.6':
+    'The practice problems for Chapter 8 ask you to run MCMC on simple models, diagnose convergence, and compare HMC with grid approximation. They reinforce the idea that MCMC is a tool, not a black box, and that understanding its mechanics is essential for using it well.',
+  '9.4':
+    'Chapter 9 connects maximum entropy to generalized linear models. The principle of maximum entropy justifies the choice of likelihood: Gaussian for continuous, binomial for binary, Poisson for counts. The link function extends the linear model to non-Gaussian outcomes, making GLMs a natural generalization.',
+  '10.4':
+    'Chapter 10 applies GLMs to count data. Binomial regression handles successes and failures, Poisson regression handles counts, and extensions like the negative binomial handle overdispersion. The key lesson is that the likelihood must match the data-generating process, or the model will mislead.',
+  '10.5':
+    'The practice problems for Chapter 10 ask you to fit binomial and Poisson regressions, check for overdispersion, and compare models with information criteria. They reinforce the importance of posterior predictive checks for assessing whether the likelihood fits the data.',
+  '11.4':
+    'Chapter 11 extends GLMs to ordered, zero-inflated, and overdispersed outcomes. These models are mixtures: they combine two processes in a single likelihood. The key lesson is that real data often violate the assumptions of simple distributions, and mixture models provide a principled way to handle these violations.',
+  '11.5':
+    'The practice problems for Chapter 11 ask you to fit ordered logit, zero-inflated Poisson, and beta-binomial models. They reinforce the idea that the choice of likelihood is a modeling decision, not a default, and that comparing likelihoods with WAIC is part of the modeling workflow.',
+  '12.5':
+    'Chapter 12 introduces multilevel models, which add structure to the parameters themselves. Group-level parameters are drawn from a population distribution, creating partial pooling. This improves estimates for groups with little data and provides a natural framework for handling clustered, nested, and crossed data.',
+  '12.6':
+    'The practice problems for Chapter 12 ask you to fit multilevel models, compare pooled and unpooled estimates, and generate posterior predictions for new groups. They reinforce the idea that partial pooling is a compromise between underfitting and overfitting, guided by the data and the model structure.',
+  '13.5':
+    'Chapter 13 extends multilevel models to varying slopes and Gaussian processes. Varying slopes allow the effect of a predictor to differ across groups, while Gaussian processes model continuous categories like space and time. The common thread is covariance: the model learns how parameters relate to each other.',
+  '13.6':
+    'The practice problems for Chapter 13 ask you to fit varying slopes models, interpret covariance matrices, and explore Gaussian process priors. They reinforce the idea that modeling covariance is as important as modeling means, especially when groups differ in how they respond to predictors.',
+  '14.3':
+    'Chapter 14 shows that measurement error and missing data are not problems to ignore but opportunities to model. By treating unknown values as parameters, Bayesian models propagate uncertainty naturally. This improves both the estimates and the honesty of the conclusions.',
+  '14.4':
+    'The practice problems for Chapter 14 ask you to fit models with measurement error and missing data, and to compare the results with naive analyses that drop or ignore problematic observations. They reinforce the idea that ignoring uncertainty in data is itself a modeling decision, and often a bad one.',
 }
 
 const explanationBlocks: Record<string, string> = {
+  '1.2':
+    'This simple plot illustrates that models are tools, not truths. A model can be wrong in its details yet still capture useful patterns. The lesson is that we should not abandon a scientific idea just because a particular model of it fails. Instead, we should build better models.',
   '1.3':
     'The `rethinking` package bundles the three tools of the book: Bayesian inference, multilevel models, and model comparison. Loading it is the first step in any analysis that follows the book. The functions `quap`, `map2stan`, `waic`, and `compare` are all provided by this package.',
   '2.1':

@@ -2,6 +2,12 @@
 
 The chimpanzee data contain multiple crossed random effects: actor, block, and treatment. A multilevel model with varying slopes can handle this complex structure without overfitting.
 
+<MathBlock>
+
+$$\text{logit}(p_i) = \alpha + \beta_{\text{treat}[i]} + \alpha_{\text{actor}[i]} + \alpha_{\text{block}[i]}$$
+
+</MathBlock>
+
 ### Core idea
 
 The chimpanzee prosociality experiment has multiple randomization factors: actor, block, and treatment. A multilevel model with varying slopes by actor and block can handle this structure without overfitting. The model estimates the average treatment effect while allowing individual chimpanzees to respond differently.
