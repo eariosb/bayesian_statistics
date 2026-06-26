@@ -16,58 +16,38 @@ export default function HomePage({
     const chapters = chaptersData as Chapter[]
 
     return (
-      <div className="prose prose-stone dark:prose-invert max-w-none">
-        <h1 className="text-3xl font-bold text-text">
-          Statistical Rethinking Interactive
-        </h1>
-        <p className="text-text-secondary">
-          {locale === 'es'
-            ? 'Una aplicación web educativa interactiva basada en el libro Statistical Rethinking de Richard McElreath. Lee teoría, visualiza fórmulas matemáticas y ejecuta código R directamente en tu navegador.'
-            : 'An interactive educational web app based on Statistical Rethinking by Richard McElreath. Read theory, visualize mathematical formulas, and run R code directly in your browser.'}
-        </p>
+      <div className="prose prose-stone max-w-none dark:prose-invert">
+        <h1 className="text-3xl font-bold text-text">{dict.welcomeTitle}</h1>
+        <p className="text-text-secondary">{dict.welcomeDesc}</p>
 
         <div className="my-xl grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-lg border border-border bg-bg-secondary p-lg">
             <BookOpen className="mb-sm text-accent" size={24} />
-            <h3 className="text-sm font-semibold text-text">
-              {locale === 'es' ? 'Teoría interactiva' : 'Interactive Theory'}
-            </h3>
-            <p className="text-xs text-text-secondary">
-              {locale === 'es'
-                ? 'Contenido estructurado por capítulos y secciones'
-                : 'Content structured by chapters and sections'}
-            </p>
+            <h3 className="text-sm font-semibold text-text">{dict.theory}</h3>
+            <p className="text-xs text-text-secondary">{dict.theoryDesc}</p>
           </div>
           <div className="rounded-lg border border-border bg-bg-secondary p-lg">
             <Calculator className="mb-sm text-accent" size={24} />
             <h3 className="text-sm font-semibold text-text">
-              {locale === 'es' ? 'Fórmulas matemáticas' : 'Math Formulas'}
+              {dict.mathFormulas}
             </h3>
             <p className="text-xs text-text-secondary">
-              {locale === 'es'
-                ? 'Renderizado con KaTeX'
-                : 'Rendered with KaTeX'}
+              {dict.mathFormulasDesc}
             </p>
           </div>
           <div className="rounded-lg border border-border bg-bg-secondary p-lg">
             <Code2 className="mb-sm text-accent" size={24} />
             <h3 className="text-sm font-semibold text-text">
-              {locale === 'es' ? 'Código R en vivo' : 'Live R Code'}
+              {dict.liveRCode}
             </h3>
-            <p className="text-xs text-text-secondary">
-              {locale === 'es'
-                ? 'Ejecuta R en el navegador con WebR'
-                : 'Run R in the browser with WebR'}
-            </p>
+            <p className="text-xs text-text-secondary">{dict.liveRCodeDesc}</p>
           </div>
           <div className="rounded-lg border border-border bg-bg-secondary p-lg">
             <Globe2 className="mb-sm text-accent" size={24} />
             <h3 className="text-sm font-semibold text-text">
-              {locale === 'es' ? 'Bilingüe' : 'Bilingual'}
+              {dict.bilingual}
             </h3>
-            <p className="text-xs text-text-secondary">
-              {locale === 'es' ? 'Inglés y Español' : 'English and Spanish'}
-            </p>
+            <p className="text-xs text-text-secondary">{dict.bilingualDesc}</p>
           </div>
         </div>
 
@@ -92,8 +72,7 @@ export default function HomePage({
                 {ch.sections.length > 0 && (
                   <span className="text-text-secondary">
                     {' '}
-                    ({ch.sections.length}{' '}
-                    {locale === 'es' ? 'secciones' : 'sections'})
+                    ({ch.sections.length} {dict.sections})
                   </span>
                 )}
               </li>
