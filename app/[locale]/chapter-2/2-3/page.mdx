@@ -1,3 +1,27 @@
 ## 2.3 Components of the model
 
-The three components of a Bayesian model: the likelihood, the parameters, and the prior. Each plays a distinct role in specifying the model.
+The three components of a Bayesian model are the likelihood, the parameters, and the prior. Each plays a distinct role. The likelihood tells us how likely the data are for different parameter values. The parameters are the unknown quantities we want to learn about. The prior encodes what we believe before seeing the data.
+
+<MathBlock>
+
+$$p(D) = \int p(D|\theta) \cdot p(\theta) \ d\theta$$
+
+</MathBlock>
+
+### Core idea
+
+The likelihood, the parameters, and the prior each have a distinct role. Confusing them leads to common mistakes. The likelihood is not a probability over parameters; it is a probability over data. The prior is not a prejudice; it is a model of what we know before the experiment. The parameters are not the truth; they are convenient quantities that index a family of possible data-generating processes.
+
+### R example
+
+<CodeRunner
+  code={`# Three components: likelihood, parameters, prior
+# Likelihood: dbinom(6, 9, p)
+# Parameter: p
+# Prior: uniform over p_grid`}
+  caption="R code 2.3"
+/>
+
+### What the code does
+
+This comment block lists the three components of the model. The likelihood is the binomial probability of the data. The parameter is the proportion of water. The prior is uniform over the grid. Keeping these components separate makes the model transparent and easy to modify.

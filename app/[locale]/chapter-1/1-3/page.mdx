@@ -1,3 +1,26 @@
 ## 1.3 Three tools for golem engineering
 
-Three tools for better statistical engineering: Bayesian inference, multilevel models, and model comparison via information criteria. These form the foundation of the rest of the book.
+Three core tools for building better statistical models: Bayesian inference for updating beliefs with data, multilevel models for handling structure and variation, and information criteria for comparing and averaging models. These tools are not mutually exclusive; they reinforce each other and form the foundation of the book.
+
+<MathBlock>
+
+$$\underbrace{p(\theta|D)}_{\text{posterior}} \propto \underbrace{p(D|\theta)}_{\text{likelihood}} \underbrace{p(\theta)}_{\text{prior}}$$
+
+</MathBlock>
+
+### Core idea
+
+Bayesian inference gives us a principled way to update beliefs. Multilevel models let us share information across groups, avoiding both overfitting and underfitting. Information criteria let us compare models and estimate which will predict new data best. Together these tools form a coherent workflow: specify, fit, critique, and compare.
+
+### R example
+
+<CodeRunner
+  code={`library(rethinking)
+# The three tools are used together in every model.
+# Here we load the package that implements them.`}
+  caption="R code 1.3"
+/>
+
+### What the code does
+
+The `rethinking` package bundles the three tools of the book: Bayesian inference, multilevel models, and model comparison. Loading it is the first step in any analysis that follows the book. The functions `quap`, `map2stan`, `waic`, and `compare` are all provided by this package.

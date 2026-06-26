@@ -1,3 +1,35 @@
 ## 7.1 Building an interaction
 
-Building an interaction — how the effect of one variable depends on the value of another.
+An interaction occurs when the effect of one variable depends on the value of another. Modeling interactions is essential when the slope of a relationship changes across groups or contexts.
+
+<MathBlock>
+
+$$\mu_i = \alpha + \beta_1 x_i + \beta_2 z_i + \beta_3 x_i z_i$$
+
+</MathBlock>
+
+### Core idea
+
+An interaction means that the effect of one predictor depends on the value of another. Without an interaction, the model assumes that the slope of one predictor is the same for all values of the other. With an interaction, the slope changes, allowing the model to capture moderation. This is essential when theory or data suggest that a relationship is not uniform.
+
+### R example
+
+<CodeRunner
+  code={`m7.1 <- quap(
+  alist(
+    y ~ dnorm(mu, sigma),
+    mu <- a + bx * x + bz * z + bxz * x * z,
+    a ~ dnorm(0, 1),
+    bx ~ dnorm(0, 1),
+    bz ~ dnorm(0, 1),
+    bxz ~ dnorm(0, 1),
+    sigma ~ dexp(1)
+  ),
+  data = d
+)`}
+  caption="R code 7.1"
+/>
+
+### What the code does
+
+This model includes main effects for `x` and `z` plus their product. The coefficient `bxz` measures how the effect of `x` changes with `z`. If `bxz` is positive, the slope of `x` increases as `z` increases.

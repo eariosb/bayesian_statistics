@@ -1,3 +1,34 @@
 ## 14.1 Measurement error
 
-Measurement error — incorporating uncertainty in predictor variables into the model.
+Measurement error occurs when predictor variables are observed with noise. A Bayesian model can include the true underlying value as a latent variable, absorbing the uncertainty into the posterior rather than ignoring it.
+
+<MathBlock>
+
+$$x_i^* \sim \text{Normal}(x_i, \sigma_{x_i}), \quad y_i = \alpha + \beta x_i^* + \epsilon_i$$
+
+</MathBlock>
+
+### Core idea
+
+Measurement error in predictors attenuates estimated associations. A Bayesian model treats the true predictor values as latent variables. The observed values are noisy measurements of the true values. The model estimates the true values and the regression parameters simultaneously, propagating the uncertainty.
+
+### R example
+
+<CodeRunner
+  code={`m14.1 <- map2stan(
+  alist(
+    y ~ dnorm(mu, sigma),
+    mu <- a + b * x_true,
+    x_true ~ dnorm(x_obs, x_sd),
+    a ~ dnorm(0, 10),
+    b ~ dnorm(0, 1),
+    sigma ~ dexp(1)
+  ),
+  data = d
+)`}
+  caption="R code 14.1"
+/>
+
+### What the code does
+
+This model treats the true predictor values as latent variables. The observed values are modeled as noisy measurements around the true values. The regression is then on the true values, and the uncertainty in measurement is propagated into the posterior.

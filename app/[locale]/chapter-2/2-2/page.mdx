@@ -1,26 +1,28 @@
 ## 2.2 Building a model
 
-Building a Bayesian model step by step, using the globe-tossing example. From a prior to a posterior through the likelihood.
+A Bayesian model is built from three ingredients: a story about how the data arise, the parameters that appear in that story, and prior distributions that encode what we know before seeing the data. Using the globe-tossing example, this section shows how to combine these ingredients into a posterior distribution.
 
 <MathBlock>
 
-$$\text{posterior} \propto \text{likelihood} \times \text{prior}$$
+$$p(\theta|D) \propto p(D|\theta) \cdot p(\theta)$$
 
 </MathBlock>
 
 ### Core idea
 
-A model is a complete recipe for generating a sample. It specifies the likelihood, the parameters, and the prior. By multiplying likelihood and prior across parameter values, we obtain a posterior distribution that reflects the relative plausibility of each parameter value after seeing the data.
+A complete Bayesian model has three parts. The likelihood tells us how the data are generated for each parameter value. The parameters are the unknown quantities we want to learn. The prior encodes what we know before seeing the data. These three pieces are multiplied together and normalized to produce the posterior, which is a distribution over parameter values that is compatible with everything we know.
 
 ### R example
 
 <CodeRunner
   code={`p_grid <- seq(from = 0, to = 1, length.out = 20)
-posterior <- dbinom(6, size = 9, prob = p_grid)
+likelihood <- dbinom(6, size = 9, prob = p_grid)
+prior <- rep(1, 20)
+posterior <- likelihood * prior
 posterior <- posterior / sum(posterior)`}
   caption="R code 2.2"
 />
 
 ### What the code does
 
-We build a grid of possible values for the proportion of water. For each value we compute the binomial likelihood, multiply by the prior, and normalize so the total probability mass equals one. The result is the posterior distribution over the proportion.
+We create a grid of 20 possible values for the proportion of water. For each value we compute the likelihood of observing 6 waters in 9 tosses. We multiply the likelihood by a uniform prior and normalize. The resulting vector is the posterior probability for each grid point.

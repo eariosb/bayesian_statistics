@@ -1,3 +1,25 @@
 ## 9.2 Generalized linear models
 
-Generalized linear models — extending the linear model to non-Gaussian outcomes.
+Generalized linear models extend the linear model to non-Gaussian outcomes by adding a link function. The link function transforms the linear predictor into the natural scale of the outcome, such as probabilities or counts.
+
+<MathBlock>
+
+$$g(\mathbb{E}[y_i]) = \alpha + \beta x_i$$
+
+</MathBlock>
+
+### Core idea
+
+Generalized linear models extend the linear model by adding a link function. The linear predictor is no longer constrained to equal the expected value of the outcome. Instead, it is transformed to the natural scale of the outcome. For binary outcomes we use the logit link; for counts we use the log link; for positive outcomes we might use the log or inverse link.
+
+### R example
+
+<CodeRunner
+  code={`m9.2 <- glm(y ~ x, family = poisson, data = d)
+summary(m9.2)`}
+  caption="R code 9.2"
+/>
+
+### What the code does
+
+The `glm` function fits a Poisson regression with a log link. The output shows the estimated coefficients on the log scale. Exponentiating them gives multiplicative effects on the expected count.

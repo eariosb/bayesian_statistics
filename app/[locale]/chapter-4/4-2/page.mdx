@@ -1,3 +1,26 @@
 ## 4.2 A language for describing models
 
-A language for describing models using model formulas, separating the likelihood from the linear model.
+A clear model notation separates the likelihood from the linear model. Writing the model as a list of distributional assumptions and deterministic equations makes it easier to communicate, critique, and extend.
+
+<MathBlock>
+
+$$y_i \sim f(\theta_i), \quad g(\theta_i) = \alpha + \beta x_i$$
+
+</MathBlock>
+
+### Core idea
+
+Writing a model as a list of probability statements and deterministic equations is the best way to avoid confusion. The likelihood states how the data are distributed. The linear model specifies how the parameters of that distribution depend on predictors. Separating the two makes the model transparent and easy to extend.
+
+### R example
+
+<CodeRunner
+  code={`# Model notation separates likelihood from linear model
+# y_i ~ Normal(mu_i, sigma)
+# mu_i = alpha + beta * x_i`}
+  caption="R code 4.2"
+/>
+
+### What the code does
+
+This comment block shows the standard model notation. The first line says that each observation is normally distributed around its expected value with a common standard deviation. The second line says that the expected value is a linear function of the predictor. This separation is the foundation of generalized linear models.

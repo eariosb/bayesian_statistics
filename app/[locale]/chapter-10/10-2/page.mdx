@@ -1,3 +1,33 @@
 ## 10.2 Poisson regression
 
-Poisson regression — modeling count data with the Poisson distribution.
+Poisson regression models count data using a log link. It assumes that the logarithm of the expected count is a linear function of the predictors. This section also discusses why counts often violate the Poisson assumption and how to check.
+
+<MathBlock>
+
+$$\log(\lambda_i) = \alpha + \beta x_i, \quad y_i \sim \text{Poisson}(\lambda_i)$$
+
+</MathBlock>
+
+### Core idea
+
+Poisson regression models counts using a log link. The mean of the Poisson distribution equals its variance, so overdispersion is a common violation. When the variance exceeds the mean, the model underpredicts uncertainty. Diagnostic plots of residuals and posterior predictive checks can reveal this problem.
+
+### R example
+
+<CodeRunner
+  code={`m10.4 <- map2stan(
+  alist(
+    total_tools ~ dpois(lambda),
+    log(lambda) <- a + bp * log_pop + bc * contact_high,
+    a ~ dnorm(0, 10),
+    bp ~ dnorm(0, 1),
+    bc ~ dnorm(0, 1)
+  ),
+  data = d
+)`}
+  caption="R code 10.2"
+/>
+
+### What the code does
+
+This Poisson regression models the number of tools in a society as a function of log population and contact rate. The log link ensures that the expected count is positive. The coefficients are interpreted as log rate ratios.

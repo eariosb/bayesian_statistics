@@ -1,6 +1,6 @@
 ## 5.1 Spurious association
 
-Spurious association — when bivariate relationships disappear or reverse when controlling for other variables.
+A strong bivariate association can disappear or even reverse when we account for other variables. This is the problem of spurious association. Multiple regression helps us estimate the direct association between two variables while controlling for confounders.
 
 <MathBlock>
 
@@ -10,7 +10,7 @@ $$D_i = \alpha + \beta_M M_i + \beta_A A_i + \epsilon_i$$
 
 ### Core idea
 
-Multiple regression allows us to estimate the association between two variables while controlling for others. The coefficient of a predictor tells us how the outcome changes when that predictor changes, holding the other predictors constant.
+Spurious associations are common because real data often contain confounding variables. A confounder is a cause of both the predictor and the outcome. If we ignore it, the predictor and the outcome appear related even when they are not. Multiple regression can remove the confounding by estimating the association within levels of the confounder.
 
 ### R example
 
@@ -31,4 +31,4 @@ Multiple regression allows us to estimate the association between two variables 
 
 ### What the code does
 
-The model includes both marriage rate and median age as predictors of divorce rate. The coefficient `bA` tells us the association between age and divorce when marriage rate is held constant, while `bM` tells us the association between marriage rate and divorce when age is held constant.
+The model includes both marriage rate and median age as predictors of divorce rate. The coefficient `bA` tells us the association between age and divorce when marriage rate is held constant, while `bM` tells us the association between marriage rate and divorce when age is held constant. This is multiple regression as a tool for controlling confounders.

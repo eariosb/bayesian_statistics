@@ -1,16 +1,16 @@
 ## 10.1 Binomial regression
 
-Binomial regression — modeling binary and binomial outcomes with logit links.
+Binomial regression models binary and binomial outcomes using a logit link. The logit function maps the real line to the unit interval, ensuring that predicted probabilities are valid.
 
 <MathBlock>
 
-$$\text{logit}(p_i) = \alpha + \beta_p x_i$$
+$$\text{logit}(p_i) = \alpha + \beta_p x_i, \quad y_i \sim \text{Binomial}(n_i, p_i)$$
 
 </MathBlock>
 
 ### Core idea
 
-Binomial regression extends the linear model to binary and count outcomes. A logit link transforms the linear predictor into a probability, ensuring that predicted probabilities lie between 0 and 1.
+Binomial regression is the natural model for successes and failures. The logit link maps the real line to the unit interval, so predicted probabilities are always valid. The coefficients are log-odds, which can be transformed into odds ratios for interpretation. The model is a direct generalization of the linear model to binary outcomes.
 
 ### R example
 
@@ -29,4 +29,4 @@ Binomial regression extends the linear model to binary and count outcomes. A log
 
 ### What the code does
 
-The model predicts the probability of pulling the left lever as a function of whether the prosocial option is on the left. The logit link maps the linear predictor to the unit interval, and the binomial likelihood handles the binary outcome.
+The model predicts the probability of pulling the left lever as a function of whether the prosocial option is on the left. The logit link maps the linear predictor to the unit interval, and the binomial likelihood handles the binary outcome. The coefficient `bp` is the log-odds difference.

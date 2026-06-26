@@ -1,3 +1,24 @@
 ## 7.3 Continuous interactions
 
-Continuous interactions — interactions between continuous variables and their interpretation.
+When both interacting variables are continuous, the interaction is a product term in the linear model. Interpretation requires care because the effect of one variable is a linear function of the other.
+
+<MathBlock>
+
+$$\mu_i = \alpha + \beta_x x_i + \beta_z z_i + \beta_{xz} x_i z_i$$
+
+</MathBlock>
+
+### Core idea
+
+When both predictors are continuous, the interaction is a product term. The slope of one predictor is then a linear function of the other. Interpretation is easiest when we evaluate the slope at meaningful values of the moderator, such as the mean, one standard deviation below, and one standard deviation above.
+
+### R example
+
+<CodeRunner
+  code={`plot(d$x, d$y, col = ifelse(d$z > median(d$z), "blue", "red"), pch = 19)`}
+  caption="R code 7.3"
+/>
+
+### What the code does
+
+This plot uses color to distinguish observations above and below the median of `z`. If the relationship between `x` and `y` differs by color, it suggests an interaction. Visualizing interactions is essential because coefficients alone can be hard to interpret.

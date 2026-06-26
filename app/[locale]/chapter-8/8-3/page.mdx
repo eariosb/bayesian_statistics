@@ -1,6 +1,6 @@
 ## 8.3 Easy HMC: map2stan
 
-Easy HMC using map2stan — Hamiltonian Monte Carlo with the rethinking package.
+Hamiltonian Monte Carlo is a powerful MCMC algorithm that uses the gradient of the log-posterior to propose distant states with high acceptance probability. The rethinking package exposes HMC through the map2stan interface.
 
 <MathBlock>
 
@@ -10,7 +10,7 @@ $$p(\theta | D) \propto \prod_{i=1}^{n} p(y_i | \theta) \cdot p(\theta)$$
 
 ### Core idea
 
-Hamiltonian Monte Carlo uses the gradient of the log-posterior to propose distant states with high acceptance probability. It is much more efficient than random-walk Metropolis in high-dimensional models.
+Hamiltonian Monte Carlo exploits the geometry of the posterior surface. It uses the gradient of the log-posterior to move along contours of high probability, proposing distant states that are likely to be accepted. The rethinking package makes this power accessible through the `map2stan` interface, which translates model formulas into Stan code.
 
 ### R example
 
@@ -33,4 +33,4 @@ Hamiltonian Monte Carlo uses the gradient of the log-posterior to propose distan
 
 ### What the code does
 
-The `map2stan` function translates a model formula into a Stan model and samples with Hamiltonian Monte Carlo. The `warmup` iterations are used to tune the sampler, and the `iter` iterations are used to approximate the posterior.
+The `map2stan` function translates the model formula into Stan code and samples with Hamiltonian Monte Carlo. The `warmup` iterations are used to adapt the sampler, and the `iter` iterations are used for inference. Four chains allow us to check convergence with R-hat.

@@ -1,3 +1,33 @@
 ## 6.3 Regularization
 
-Regularization — using priors to prevent overfitting and improve out-of-sample prediction.
+Regularization prevents overfitting by shrinking parameter estimates toward simpler values. In a Bayesian framework, priors play the role of regularization: stronger priors pull estimates toward the prior mean and reduce sensitivity to noise.
+
+<MathBlock>
+
+$$\hat{\theta}_{\text{Bayes}} = \arg\max_\theta \left\{ \log p(D|\theta) + \log p(\theta) \right\}$$
+
+</MathBlock>
+
+### Core idea
+
+Regularization shrinks estimates toward simpler values, reducing overfitting. In Bayesian statistics, priors are the regularizers. A strong prior pulls the posterior toward the prior mean, reducing the influence of noise. This is not cheating; it is a principled way to incorporate what we know about the parameters before seeing the data.
+
+### R example
+
+<CodeRunner
+  code={`m6.3 <- quap(
+  alist(
+    y ~ dnorm(mu, sigma),
+    mu <- a + b * x,
+    a ~ dnorm(0, 1),
+    b ~ dnorm(0, 1),
+    sigma ~ dexp(1)
+  ),
+  data = d
+)`}
+  caption="R code 6.3"
+/>
+
+### What the code does
+
+This model uses normal priors for the intercept and slope, which act as regularizers. The priors shrink the estimates toward zero, reducing the risk of overfitting. This is the simplest example of how Bayesian priors serve as regularization.

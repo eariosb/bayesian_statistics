@@ -1,3 +1,26 @@
 ## 4.1 Why normal distributions are normal
 
-Why normal distributions are normal — the Gaussian distribution arises naturally from adding together many small independent fluctuations.
+The Gaussian distribution is the natural reference distribution for quantities that are the sum of many small, independent contributions. This section explains why normal distributions appear so often and why they are a good starting point for many models.
+
+<MathBlock>
+
+$$p(x) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$$
+
+</MathBlock>
+
+### Core idea
+
+The Gaussian distribution deserves its central place because it arises when many small, independent effects add up. The central limit theorem explains this emergence. For this reason, a normal distribution is a natural starting point for measurement error and biological variation. It is not a law of nature, but it is an excellent default when we do not know the exact generating process.
+
+### R example
+
+<CodeRunner
+  code={`set.seed(42)
+small_sums <- replicate(1e4, sum(runif(16, -1, 1)))
+hist(small_sums, breaks = 50, freq = FALSE, main = "Sums of many small effects")`}
+  caption="R code 4.1"
+/>
+
+### What the code does
+
+This code demonstrates the central limit theorem. We draw 10,000 samples, each consisting of 16 independent uniform random variables centered at zero. The histogram of the sums is approximately normal, showing why the Gaussian distribution appears so often in nature.

@@ -1,3 +1,26 @@
 ## 12.4 Multilevel posterior predictions
 
-Multilevel posterior predictions — generating predictions from multilevel models.
+Posterior predictions from multilevel models must account for the group-level uncertainty. This section shows how to generate predictions for existing groups, new groups, and the population average.
+
+<MathBlock>
+
+$$\tilde{y}_{j} \sim \int p(\tilde{y}_j | \theta_j) \ p(\theta_j | D) \ d\theta_j$$
+
+</MathBlock>
+
+### Core idea
+
+Predictions from multilevel models must account for uncertainty at every level. We can predict for an existing group, for a new group, or for the population average. Each type of prediction requires a different sampling strategy because the uncertainty about the group effects differs.
+
+### R example
+
+<CodeRunner
+  code={`post <- extract.samples(m12.1)
+mu_tank <- sapply(1:max(d$tank), function(i) plogis(post$a + post$g_tank[,i]))
+plot(apply(mu_tank, 2, mean), xlab = "tank", ylab = "predicted survival")`}
+  caption="R code 12.4"
+/>
+
+### What the code does
+
+We extract posterior samples and compute the predicted survival probability for each tank. The plot shows the posterior mean for each tank. These predictions account for uncertainty in both the population intercept and the tank deviations.

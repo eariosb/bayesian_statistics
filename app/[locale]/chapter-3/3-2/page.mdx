@@ -1,7 +1,25 @@
 ## 3.2 Sampling to summarize
 
-Using samples to summarize posterior distributions — intervals, point estimates, and posterior predictive checks.
+A posterior distribution contains more information than a single point estimate. We can summarize it using intervals, means, medians, and probabilities. This section shows how to use samples to compute credible intervals, posterior means, and other useful summaries.
+
+<MathBlock>
+
+$$\text{Pr}(\theta_{\text{low}} < \theta < \theta_{\text{high}} | D) = 0.90$$
+
+</MathBlock>
+
+### Core idea
+
+A posterior distribution is a complete answer to the question "What do we know about the parameters?" A point estimate discards uncertainty. A credible interval summarizes where most of the probability mass lies. The highest posterior density interval is often more informative than equal-tailed intervals because it respects the shape of the posterior.
 
 ### R example
 
-<CodeRunner code={`quantile(samples, c(0.05, 0.95))`} caption="R code 3.2" />
+<CodeRunner
+  code={`quantile(samples, c(0.05, 0.5, 0.95))
+mean(samples > 0.5)`}
+  caption="R code 3.2"
+/>
+
+### What the code does
+
+The `quantile` function computes the 5th, 50th, and 95th percentiles of the posterior samples, giving a 90 percent credible interval. The second expression estimates the posterior probability that the proportion of water exceeds 0.5, a simple probability statement that is natural in the Bayesian framework.

@@ -1,6 +1,6 @@
 ## 14.2 Missing data
 
-Missing data — Bayesian imputation of missing values within the model.
+Missing data are common and can bias analyses if handled poorly. Bayesian models can impute missing values inside the model, treating them as additional parameters and propagating the uncertainty into the estimates of interest.
 
 <MathBlock>
 
@@ -10,8 +10,25 @@ $$y_i = \alpha + \beta x_i^* + \epsilon_i \quad \text{with} \quad x_i^* \sim \te
 
 ### Core idea
 
-Bayesian models can impute missing values inside the model by treating them as additional parameters. The uncertainty about the missing values propagates naturally into the posterior distribution of the parameters of interest.
+Missing data are not merely a nuisance; they are a modeling opportunity. Bayesian models can impute missing values inside the model by treating them as additional parameters. This is multiple imputation within the posterior, and it naturally accounts for the uncertainty in the imputed values when estimating the parameters of interest.
+
+### R example
+
+<CodeRunner
+  code={`m14.2 <- map2stan(
+  alist(
+    y ~ dnorm(mu, sigma),
+    mu <- a + b * x_impute,
+    x_impute ~ dnorm(x_obs, x_sd),
+    a ~ dnorm(0, 10),
+    b ~ dnorm(0, 1),
+    sigma ~ dexp(1)
+  ),
+  data = d
+)`}
+  caption="R code 14.2"
+/>
 
 ### What the code does
 
-Instead of discarding rows with missing predictor values, the model treats the true values as latent variables. Each missing value is drawn from a distribution centered on the observed value, and the uncertainty flows through the rest of the model.
+This model imputes missing predictor values by treating them as parameters. The imputed values are drawn from a distribution centered on the observed values with standard deviation `x_sd`. The uncertainty in the imputed values affects the posterior for the slope.

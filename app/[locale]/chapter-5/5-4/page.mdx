@@ -1,3 +1,32 @@
 ## 5.4 Categorical variables
 
-Categorical variables — handling discrete predictors with dummy variables and index variables.
+Categorical predictors are common in statistical models. This section compares dummy variables and index variables, explaining why index variables are often more natural and easier to interpret in Bayesian models.
+
+<MathBlock>
+
+$$\mu_i = \alpha_{\text{group}[i]} + \beta x_i$$
+
+</MathBlock>
+
+### Core idea
+
+Categorical variables can be encoded in several ways. Dummy variables compare each category to a reference. Index variables assign a separate parameter to each category. In Bayesian models, index variables are often preferable because they avoid the awkward interpretation of dummy contrasts and they fit naturally with multilevel models.
+
+### R example
+
+<CodeRunner
+  code={`m5.4 <- quap(
+  alist(
+    height ~ dnorm(mu, sigma),
+    mu <- a[sex],
+    a[sex] ~ dnorm(178, 20),
+    sigma ~ dunif(0, 50)
+  ),
+  data = d
+)`}
+  caption="R code 5.4"
+/>
+
+### What the code does
+
+This model uses an index variable for sex. The parameter `a` is a vector with one value for each sex. The prior applies to all values. This is more natural than dummy coding and extends directly to multilevel models.

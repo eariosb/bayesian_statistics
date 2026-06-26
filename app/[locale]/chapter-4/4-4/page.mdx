@@ -1,16 +1,16 @@
 ## 4.4 Adding a predictor
 
-Adding a predictor variable to the model — from a single-parameter model to a linear regression with a slope.
+Adding a predictor to the mean turns a simple Gaussian model into a linear regression. The expected value of the outcome becomes a linear function of the predictor, while the observations scatter around this expectation with residual variation.
 
 <MathBlock>
 
-$$\mu_i = \alpha + \beta x_i \quad \text{and} \quad h_i \sim \text{Normal}(\mu_i, \sigma)$$
+$$\mu_i = \alpha + \beta x_i, \quad h_i \sim \text{Normal}(\mu_i, \sigma)$$
 
 </MathBlock>
 
 ### Core idea
 
-A linear regression adds a predictor variable to the mean. The model says that the expected value of the outcome is a linear function of the predictor, while the observed values scatter around that expectation with a residual standard deviation.
+Linear regression models the expected value of the outcome as a linear combination of predictors. The slope represents the change in the expected outcome per unit change in the predictor, holding everything else constant. The residual standard deviation captures the variation of the observations around the fitted line. Priors for the slope and intercept encode how steep or high the relationship can plausibly be.
 
 ### R example
 
@@ -30,4 +30,4 @@ A linear regression adds a predictor variable to the mean. The model says that t
 
 ### What the code does
 
-The `quap` function fits a quadratic approximation of the posterior. The model says that expected height is a linear function of weight, with priors for the intercept, slope, and residual standard deviation.
+The `quap` function fits a quadratic approximation of the posterior for a linear regression. The model says that expected height is a linear function of weight. The prior for the intercept is centered at 178 cm, the prior for the slope is positive, and the prior for the standard deviation is uniform.

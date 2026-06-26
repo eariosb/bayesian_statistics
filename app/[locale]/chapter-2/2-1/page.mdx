@@ -1,6 +1,6 @@
 ## 2.1 The garden of forking data
 
-Bayesian inference as counting paths through a garden of forking data. Each observation eliminates some possibilities, and the posterior is proportional to the number of consistent paths.
+Bayesian inference can be understood as counting paths through a garden of forking data. Each observation rules out some paths and leaves others open. The posterior probability of a hypothesis is proportional to the number of paths consistent with both the data and the prior assumptions.
 
 <MathBlock>
 
@@ -10,7 +10,7 @@ $$P(H|D) = \frac{P(D|H) \cdot P(H)}{P(D)}$$
 
 ### Core idea
 
-Bayesian inference begins with counting the ways that data could arise under different hypotheses. The posterior probability of a hypothesis is proportional to the product of the likelihood of the data under that hypothesis and the prior probability of the hypothesis. This is the engine of all Bayesian updating.
+The garden of forking data is the most intuitive introduction to Bayesian updating. Before seeing data, many possible histories are consistent with our beliefs. Each observation rules out some histories and leaves others. The posterior probability of any hypothesis is proportional to the number of histories that remain consistent with both the hypothesis and the data. This counting argument is the soul of Bayes theorem.
 
 ### R example
 
@@ -21,4 +21,4 @@ Bayesian inference begins with counting the ways that data could arise under dif
 
 ### What the code does
 
-The `dbinom` function computes the binomial probability of observing a given number of successes. Summing the probabilities for 6, 7, and 8 successes out of 9 trials gives the probability of observing at least six water counts in the globe-tossing example.
+The `dbinom` function computes the binomial probability of observing a given number of successes. The expression `6:8` is shorthand for the vector 6, 7, 8. Summing these probabilities gives the probability of observing at least six water counts in nine globe tosses, assuming the globe is equally likely to land on water or land.

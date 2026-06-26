@@ -1,3 +1,33 @@
 ## 5.2 Masked relationship
 
-Masked relationship — when a real association is hidden by another variable.
+Sometimes a real association is hidden because a confounding variable suppresses the relationship. Adding the right variable to the model can reveal an effect that was masked in the raw data.
+
+<MathBlock>
+
+$$\text{total effect} = \text{direct effect} + \text{indirect effect}$$
+
+</MathBlock>
+
+### Core idea
+
+A masked relationship occurs when a confounder suppresses the association between a predictor and an outcome. In the raw data, the predictor and the outcome seem unrelated. After adding the confounder, the association emerges. This is the opposite of a spurious association and shows that model selection is not just about adding controls; it is about building a causal story.
+
+### R example
+
+<CodeRunner
+  code={`m5.2 <- quap(
+  alist(
+    divorce ~ dnorm(mu, sigma),
+    mu <- a + bA * median_age_s,
+    a ~ dnorm(0, 0.2),
+    bA ~ dnorm(0, 0.5),
+    sigma ~ dexp(1)
+  ),
+  data = d
+)`}
+  caption="R code 5.2"
+/>
+
+### What the code does
+
+This simpler model includes only median age as a predictor. Comparing it with the full model helps us see whether the relationship between age and divorce is direct or whether it is explained by marriage rate. This is a key step in understanding masked relationships.

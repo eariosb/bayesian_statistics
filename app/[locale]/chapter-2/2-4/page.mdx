@@ -1,3 +1,26 @@
 ## 2.4 Making the model go
 
-Making the model go — computing the posterior. Three approaches: grid approximation, quadratic approximation, and Markov Chain Monte Carlo.
+Once a model is specified, we need to compute the posterior. Three common strategies are grid approximation, which is exact but computationally expensive; quadratic approximation, which is fast and works well when the posterior is approximately normal; and Markov Chain Monte Carlo, which is flexible and scales to complex models.
+
+<MathBlock>
+
+$$\text{posterior} = \frac{\text{likelihood} \times \text{prior}}{\text{evidence}}$$
+
+</MathBlock>
+
+### Core idea
+
+Computing the posterior is the practical heart of Bayesian statistics. Grid approximation is exact but exponential in the number of parameters. Quadratic approximation is fast and accurate when the posterior is approximately bell-shaped. Markov Chain Monte Carlo is flexible and scales to high-dimensional models, though it requires careful diagnosis.
+
+### R example
+
+<CodeRunner
+  code={`posterior_grid <- likelihood * prior
+posterior_grid <- posterior_grid / sum(posterior_grid)
+plot(p_grid, posterior_grid, type = "l", xlab = "probability of water", ylab = "posterior")`}
+  caption="R code 2.4"
+/>
+
+### What the code does
+
+The posterior is computed by multiplying likelihood and prior, then normalizing. The plot shows the posterior distribution over the proportion of water. The peak is near the observed proportion, but the distribution reflects the uncertainty due to the small sample size.

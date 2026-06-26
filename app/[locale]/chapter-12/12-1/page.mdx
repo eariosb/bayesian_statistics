@@ -1,16 +1,16 @@
 ## 12.1 Example: Multilevel tadpoles
 
-Example: Multilevel tadpoles — an introduction to varying intercepts with the tadpole data.
+Multilevel models are introduced through the tadpole example. Each tank has its own survival rate, but these rates are related by a common distribution. This structure allows partial pooling of information across tanks.
 
 <MathBlock>
 
-$$\text{logit}(p_{tank}) = \alpha + \gamma_{tank}$$
+$$\text{logit}(p_{tank}) = \alpha + \gamma_{tank}, \quad \gamma_{tank} \sim \text{Normal}(0, \sigma_\gamma)$$
 
 </MathBlock>
 
 ### Core idea
 
-Multilevel models add parameters for each group in the data. The group-level parameters are shrunk toward the population mean, trading off underfitting and overfitting through partial pooling.
+Multilevel models are models within models. The data are grouped, and each group has its own parameters. The group parameters are drawn from a common distribution, which links the groups together. This partial pooling shares information across groups, giving better estimates for groups with little data.
 
 ### R example
 
@@ -30,4 +30,4 @@ Multilevel models add parameters for each group in the data. The group-level par
 
 ### What the code does
 
-The model includes a population-level intercept `a` and a tank-level deviation `g_tank`. Each tank has its own intercept, but all deviations are drawn from the same normal distribution, which produces partial pooling.
+The model includes a population-level intercept `a` and a tank-level deviation `g_tank`. Each tank has its own intercept, but all deviations are drawn from the same normal distribution with standard deviation `sigma_tank`. This produces partial pooling.
