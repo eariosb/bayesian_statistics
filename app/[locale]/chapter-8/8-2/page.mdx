@@ -1,12 +1,17 @@
----
-title: 'Markov chain Monte Carlo'
-chapter: 8
-section: '8.2'
-slug: 'chapter-8/8-2'
-prev: 'chapter-8/8-1'
-next: 'chapter-8/8-3'
----
-
 ## 8.2 Markov chain Monte Carlo
 
 Markov Chain Monte Carlo — the general algorithm for sampling from posterior distributions.
+
+<MathBlock>
+
+$$p(\theta | D) = \frac{p(D|\theta) \cdot p(\theta)}{p(D)}$$
+
+</MathBlock>
+
+### Core idea
+
+MCMC is a family of algorithms that draws samples from a posterior distribution by constructing a Markov chain whose stationary distribution is the target posterior. The samples are correlated, but under regularity conditions they converge to the posterior.
+
+### What the code does
+
+This is the formal Bayes theorem. The posterior probability of parameters given data is proportional to the likelihood of the data given the parameters times the prior probability of the parameters. The denominator is the marginal likelihood, which normalizes the posterior.

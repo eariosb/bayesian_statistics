@@ -1,17 +1,24 @@
----
-title: 'Sampling from a grid-approximate posterior'
-chapter: 3
-section: '3.1'
-slug: 'chapter-3/3-1'
-prev: 'chapter-2/2-6'
-next: 'chapter-3/3-2'
----
-
 ## 3.1 Sampling from a grid-approximate posterior
 
 Sampling from a grid-approximate posterior to understand what the posterior distribution represents.
+
+<MathBlock>
+
+$$\hat{E}[f(\theta)] \approx \frac{1}{S} \sum_{s=1}^{S} f(\theta_s)$$
+
+</MathBlock>
+
+### Core idea
+
+Once we have a posterior distribution, we can draw samples from it. Each sample is a plausible parameter value. By computing functions of these samples, we can summarize any posterior quantity of interest, such as means, credible intervals, or probabilities.
+
+### R example
 
 <CodeRunner
   code={`samples <- sample(p_grid, size = 1e4, replace = TRUE, prob = posterior)`}
   caption="R code 3.1"
 />
+
+### What the code does
+
+The `sample` function draws parameter values from the grid with probabilities proportional to the posterior. With enough samples, the histogram of the samples approximates the posterior distribution, and summaries such as quantiles are straightforward.

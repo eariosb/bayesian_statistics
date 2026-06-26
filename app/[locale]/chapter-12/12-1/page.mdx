@@ -1,15 +1,18 @@
----
-title: 'Example: Multilevel tadpoles'
-chapter: 12
-section: '12.1'
-slug: 'chapter-12/12-1'
-prev: 'chapter-11/11-5'
-next: 'chapter-12/12-2'
----
-
 ## 12.1 Example: Multilevel tadpoles
 
 Example: Multilevel tadpoles — an introduction to varying intercepts with the tadpole data.
+
+<MathBlock>
+
+$$\text{logit}(p_{tank}) = \alpha + \gamma_{tank}$$
+
+</MathBlock>
+
+### Core idea
+
+Multilevel models add parameters for each group in the data. The group-level parameters are shrunk toward the population mean, trading off underfitting and overfitting through partial pooling.
+
+### R example
 
 <CodeRunner
   code={`m12.1 <- map2stan(
@@ -24,3 +27,7 @@ Example: Multilevel tadpoles — an introduction to varying intercepts with the 
 )`}
   caption="R code 12.1"
 />
+
+### What the code does
+
+The model includes a population-level intercept `a` and a tank-level deviation `g_tank`. Each tank has its own intercept, but all deviations are drawn from the same normal distribution, which produces partial pooling.

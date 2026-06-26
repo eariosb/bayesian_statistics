@@ -1,15 +1,18 @@
----
-title: 'Binomial regression'
-chapter: 10
-section: '10.1'
-slug: 'chapter-10/10-1'
-prev: 'chapter-9/9-4'
-next: 'chapter-10/10-2'
----
-
 ## 10.1 Binomial regression
 
 Binomial regression — modeling binary and binomial outcomes with logit links.
+
+<MathBlock>
+
+$$\text{logit}(p_i) = \alpha + \beta_p x_i$$
+
+</MathBlock>
+
+### Core idea
+
+Binomial regression extends the linear model to binary and count outcomes. A logit link transforms the linear predictor into a probability, ensuring that predicted probabilities lie between 0 and 1.
+
+### R example
 
 <CodeRunner
   code={`m10.2 <- map2stan(
@@ -23,3 +26,7 @@ Binomial regression — modeling binary and binomial outcomes with logit links.
 )`}
   caption="R code 10.1"
 />
+
+### What the code does
+
+The model predicts the probability of pulling the left lever as a function of whether the prosocial option is on the left. The logit link maps the linear predictor to the unit interval, and the binomial likelihood handles the binary outcome.

@@ -297,6 +297,80 @@ const exampleCodeBlocks: Record<string, string> = {
     'm12.1 <- map2stan(\n  alist(\n    survival ~ dbinom(density, p),\n    logit(p) <- a + g_tank[tank],\n    a ~ dnorm(0, 5),\n    g_tank[tank] ~ dnorm(0, sigma_tank),\n    sigma_tank ~ dcauchy(0, 1)\n  ),\n  data = d\n)',
 }
 
+const mathFormulas: Record<string, string> = {
+  '2.1': '$$P(H|D) = \\frac{P(D|H) \\cdot P(H)}{P(D)}$$',
+  '2.2':
+    '$$\\text{posterior} \\propto \\text{likelihood} \\times \\text{prior}$$',
+  '3.1':
+    '$$\\hat{E}[f(\\theta)] \\approx \\frac{1}{S} \\sum_{s=1}^{S} f(\\theta_s)$$',
+  '4.3': '$$h_i \\sim \\text{Normal}(\\mu, \\sigma)$$',
+  '4.4':
+    '$$\\mu_i = \\alpha + \\beta x_i \\quad \\text{and} \\quad h_i \\sim \\text{Normal}(\\mu_i, \\sigma)$$',
+  '5.1': '$$D_i = \\alpha + \\beta_M M_i + \\beta_A A_i + \\epsilon_i$$',
+  '6.4': '$$\\text{WAIC} = -2(\\text{lppd} - p_\\text{WAIC})$$',
+  '8.2': '$$p(\\theta | D) = \\frac{p(D|\\theta) \\cdot p(\\theta)}{p(D)}$$',
+  '8.3':
+    '$$p(\\theta | D) \\propto \\prod_{i=1}^{n} p(y_i | \\theta) \\cdot p(\\theta)$$',
+  '10.1': '$$\\text{logit}(p_i) = \\alpha + \\beta_p x_i$$',
+  '12.1': '$$\\text{logit}(p_{tank}) = \\alpha + \\gamma_{tank}$$',
+  '14.2':
+    '$$y_i = \\alpha + \\beta x_i^* + \\epsilon_i \\quad \\text{with} \\quad x_i^* \\sim \\text{Normal}(x_i, \\sigma_x)$$',
+}
+
+const theoryBlocks: Record<string, string> = {
+  '2.1':
+    'Bayesian inference begins with counting the ways that data could arise under different hypotheses. The posterior probability of a hypothesis is proportional to the product of the likelihood of the data under that hypothesis and the prior probability of the hypothesis. This is the engine of all Bayesian updating.',
+  '2.2':
+    'A model is a complete recipe for generating a sample. It specifies the likelihood, the parameters, and the prior. By multiplying likelihood and prior across parameter values, we obtain a posterior distribution that reflects the relative plausibility of each parameter value after seeing the data.',
+  '3.1':
+    'Once we have a posterior distribution, we can draw samples from it. Each sample is a plausible parameter value. By computing functions of these samples, we can summarize any posterior quantity of interest, such as means, credible intervals, or probabilities.',
+  '4.3':
+    'The normal distribution is the natural reference distribution for measurements that are the sum of many small independent factors. A Gaussian model of height assumes that individual heights scatter around a mean with a standard deviation, and uses Bayes theorem to infer the parameters.',
+  '4.4':
+    'A linear regression adds a predictor variable to the mean. The model says that the expected value of the outcome is a linear function of the predictor, while the observed values scatter around that expectation with a residual standard deviation.',
+  '5.1':
+    'Multiple regression allows us to estimate the association between two variables while controlling for others. The coefficient of a predictor tells us how the outcome changes when that predictor changes, holding the other predictors constant.',
+  '6.4':
+    'Information criteria such as WAIC estimate the expected log-pointwise-predictive-density of a model. Lower WAIC values indicate better out-of-sample prediction. They penalize overfitting by estimating the effective number of parameters.',
+  '8.2':
+    'MCMC is a family of algorithms that draws samples from a posterior distribution by constructing a Markov chain whose stationary distribution is the target posterior. The samples are correlated, but under regularity conditions they converge to the posterior.',
+  '8.3':
+    'Hamiltonian Monte Carlo uses the gradient of the log-posterior to propose distant states with high acceptance probability. It is much more efficient than random-walk Metropolis in high-dimensional models.',
+  '10.1':
+    'Binomial regression extends the linear model to binary and count outcomes. A logit link transforms the linear predictor into a probability, ensuring that predicted probabilities lie between 0 and 1.',
+  '12.1':
+    'Multilevel models add parameters for each group in the data. The group-level parameters are shrunk toward the population mean, trading off underfitting and overfitting through partial pooling.',
+  '14.2':
+    'Bayesian models can impute missing values inside the model by treating them as additional parameters. The uncertainty about the missing values propagates naturally into the posterior distribution of the parameters of interest.',
+}
+
+const explanationBlocks: Record<string, string> = {
+  '2.1':
+    'The `dbinom` function computes the binomial probability of observing a given number of successes. Summing the probabilities for 6, 7, and 8 successes out of 9 trials gives the probability of observing at least six water counts in the globe-tossing example.',
+  '2.2':
+    'We build a grid of possible values for the proportion of water. For each value we compute the binomial likelihood, multiply by the prior, and normalize so the total probability mass equals one. The result is the posterior distribution over the proportion.',
+  '3.1':
+    'The `sample` function draws parameter values from the grid with probabilities proportional to the posterior. With enough samples, the histogram of the samples approximates the posterior distribution, and summaries such as quantiles are straightforward.',
+  '4.3':
+    'We simulate heights from a normal distribution with a mean of 178 cm and a standard deviation of 20 cm. This synthetic dataset lets us see how the data are generated before we fit a real model.',
+  '4.4':
+    'The `quap` function fits a quadratic approximation of the posterior. The model says that expected height is a linear function of weight, with priors for the intercept, slope, and residual standard deviation.',
+  '5.1':
+    'The model includes both marriage rate and median age as predictors of divorce rate. The coefficient `bA` tells us the association between age and divorce when marriage rate is held constant, while `bM` tells us the association between marriage rate and divorce when age is held constant.',
+  '6.4':
+    'The `waic` function compares several fitted models by estimating their expected out-of-sample prediction accuracy. The model with the lowest WAIC is preferred, and differences larger than about 4 points are usually meaningful.',
+  '8.2':
+    'This is the formal Bayes theorem. The posterior probability of parameters given data is proportional to the likelihood of the data given the parameters times the prior probability of the parameters. The denominator is the marginal likelihood, which normalizes the posterior.',
+  '8.3':
+    'The `map2stan` function translates a model formula into a Stan model and samples with Hamiltonian Monte Carlo. The `warmup` iterations are used to tune the sampler, and the `iter` iterations are used to approximate the posterior.',
+  '10.1':
+    'The model predicts the probability of pulling the left lever as a function of whether the prosocial option is on the left. The logit link maps the linear predictor to the unit interval, and the binomial likelihood handles the binary outcome.',
+  '12.1':
+    'The model includes a population-level intercept `a` and a tank-level deviation `g_tank`. Each tank has its own intercept, but all deviations are drawn from the same normal distribution, which produces partial pooling.',
+  '14.2':
+    'Instead of discarding rows with missing predictor values, the model treats the true values as latent variables. Each missing value is drawn from a distribution centered on the observed value, and the uncertainty flows through the rest of the model.',
+}
+
 function generateMdx(
   chapter: Chapter,
   section: Section,
@@ -304,7 +378,6 @@ function generateMdx(
   next: Section | null,
   locale: 'en' | 'es' = 'en'
 ): string {
-  const slug = section.slug
   const descriptions =
     locale === 'es' ? sectionDescriptionsEs : sectionDescriptionsEn
   const fallbackText =
@@ -315,20 +388,7 @@ function generateMdx(
     locale === 'es'
       ? 'Cada capítulo de este libro enseña tanto cómo hacer algo como por qué importa. El "por qué" es tan importante como el "cómo", porque los modelos estadísticos son gólems — hacen lo que se les dice, pero no pueden juzgar si sus instrucciones son sabias.'
       : 'Every chapter in this book teaches both how to do something and why it matters. The "why" is just as important as the "how", because statistical models are golems — they do what they are told, but they cannot judge whether their instructions are wise.'
-  const [chapterSlug, sectionSlug] = slug.split('/')
-
-  const fm = [
-    '---',
-    `title: "${section.title.replace(/"/g, '\\"')}"`,
-    `chapter: ${chapter.chapter}`,
-    `section: "${section.section}"`,
-    `slug: "${slug}"`,
-    `prev: ${prev ? `"${prev.slug}"` : 'null'}`,
-    `next: ${next ? `"${next.slug}"` : 'null'}`,
-    '---',
-  ].join('\n')
-
-  const parts: string[] = [fm, '']
+  const parts: string[] = []
   parts.push(`## ${section.section} ${section.title}`)
   parts.push('')
 
@@ -341,11 +401,39 @@ function generateMdx(
     parts.push('')
   }
 
+  const formula = mathFormulas[section.section]
+  if (formula) {
+    parts.push('<MathBlock>')
+    parts.push('')
+    parts.push(formula)
+    parts.push('')
+    parts.push('</MathBlock>')
+    parts.push('')
+  }
+
+  const theory = theoryBlocks[section.section]
+  if (theory) {
+    parts.push('### Core idea')
+    parts.push('')
+    parts.push(theory)
+    parts.push('')
+  }
+
   const code = exampleCodeBlocks[section.section]
   if (code) {
+    parts.push('### R example')
+    parts.push('')
     parts.push(
       `<CodeRunner code={\`${code}\`} caption="R code ${section.section}" />`
     )
+    parts.push('')
+  }
+
+  const explanation = explanationBlocks[section.section]
+  if (explanation) {
+    parts.push('### What the code does')
+    parts.push('')
+    parts.push(explanation)
     parts.push('')
   }
 
@@ -383,7 +471,7 @@ function main() {
     const prev = i > 0 ? allSections[i - 1].section : null
     const next = i < allSections.length - 1 ? allSections[i + 1].section : null
 
-    const mdx = generateMdx(chapter, section, prev, next)
+    const mdx = generateMdx(chapter, section, prev, next, 'en')
 
     const [chapterSlug, sectionSlug] = section.slug.split('/')
     const outputDir = path.join(OUTPUT_BASE, chapterSlug, sectionSlug)

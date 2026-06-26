@@ -11,6 +11,7 @@ import {
 import { Spinner } from '@/components/UI/Spinner'
 import { cn } from '@/lib/utils/cn'
 import { useWebR } from '@/lib/hooks/useWebR'
+import { WebRLoader } from '@/components/CodeRunner/WebRLoader'
 import type { CodeRunnerProps } from '@/types'
 
 export function CodeRunner({ code, caption }: CodeRunnerProps) {
@@ -19,7 +20,7 @@ export function CodeRunner({ code, caption }: CodeRunnerProps) {
   const [image, setImage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [hasRun, setHasRun] = useState(false)
-  const { evalR, isLoading } = useWebR()
+  const { evalR, isLoading, isReady, error: webRError } = useWebR()
 
   const runCode = useCallback(async () => {
     setOutput('')
@@ -30,17 +31,38 @@ export function CodeRunner({ code, caption }: CodeRunnerProps) {
     const wrappedCode = `
       tmp_png <- tempfile(fileext = ".png")
       png(tmp_png, width = 600, height = 400)
-      ${code}
-      dev.off()
-      result_text <- capture.output({
+      result_text <- capture.output(
         tryCatch({
           ${code}
         }, error = function(e) cat("Error:", e$message, "\\n"))
-      })
+      )
+      dev.off()
       img_data <- ""
       if (file.exists(tmp_png) && file.info(tmp_png)$size > 0) {
-        library(base64enc)
-        img_data <- paste(base64encode(tmp_png), collapse = "")
+        if (requireNamespace("base64enc", quietly = TRUE)) {
+          img_data <- paste(base64enc::base64encode(tmp_png), collapse = "")
+        } else {
+          # fallback: read binary and encode with base64 in pure R
+          con <- file(tmp_png, "rb")
+          raw_bytes <- readBin(con, "raw", n = file.info(tmp_png)$size)
+          close(con)
+          b64_chars <- "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+          padding <- (3 - length(raw_bytes) %% 3) %% 3
+          if (padding > 0) raw_bytes <- c(raw_bytes, raw(0L)[1:padding])
+          bytes <- as.integer(raw_bytes)
+          triplets <- matrix(bytes, ncol = 3, byrow = TRUE)
+          idx <- bitwShiftL(bitwAnd(triplets[,1], 255), 16) + bitwShiftL(bitwAnd(triplets[,2], 255), 8) + bitwAnd(triplets[,3], 255)
+          chars <- sapply(idx, function(i) {
+            paste0(
+              substr(b64_chars, bitwShiftR(i, 18) + 1, bitwShiftR(i, 18) + 1),
+              substr(b64_chars, bitwAnd(bitwShiftR(i, 12), 63) + 1, bitwAnd(bitwShiftR(i, 12), 63) + 1),
+              substr(b64_chars, bitwAnd(bitwShiftR(i, 6), 63) + 1, bitwAnd(bitwShiftR(i, 6), 63) + 1),
+              substr(b64_chars, bitwAnd(i, 63) + 1, bitwAnd(i, 63) + 1)
+            )
+          })
+          img_data <- paste(chars, collapse = "")
+          if (padding > 0) img_data <- substr(img_data, 1, nchar(img_data) - padding)
+        }
       }
       list(result_text, img_data)
     `
@@ -75,8 +97,14 @@ export function CodeRunner({ code, caption }: CodeRunnerProps) {
     setHasRun(false)
   }, [])
 
+  let webRStatus: 'idle' | 'loading' | 'ready' | 'error' = 'idle'
+  if (isLoading) webRStatus = 'loading'
+  else if (webRError) webRStatus = 'error'
+  else if (isReady) webRStatus = 'ready'
+
   return (
     <div className="my-6 overflow-hidden rounded-lg border border-border shadow-soft">
+      <WebRLoader status={webRStatus} errorMessage={webRError ?? undefined} />
       <div className="flex items-center justify-between bg-bg-secondary px-md py-sm">
         <button
           onClick={() => setExpanded(!expanded)}

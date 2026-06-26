@@ -1,15 +1,18 @@
----
-title: 'Easy HMC: map2stan'
-chapter: 8
-section: '8.3'
-slug: 'chapter-8/8-3'
-prev: 'chapter-8/8-2'
-next: 'chapter-8/8-4'
----
-
 ## 8.3 Easy HMC: map2stan
 
 Easy HMC using map2stan — Hamiltonian Monte Carlo with the rethinking package.
+
+<MathBlock>
+
+$$p(\theta | D) \propto \prod_{i=1}^{n} p(y_i | \theta) \cdot p(\theta)$$
+
+</MathBlock>
+
+### Core idea
+
+Hamiltonian Monte Carlo uses the gradient of the log-posterior to propose distant states with high acceptance probability. It is much more efficient than random-walk Metropolis in high-dimensional models.
+
+### R example
 
 <CodeRunner
   code={`m8.1 <- map2stan(
@@ -27,3 +30,7 @@ Easy HMC using map2stan — Hamiltonian Monte Carlo with the rethinking package.
 )`}
   caption="R code 8.3"
 />
+
+### What the code does
+
+The `map2stan` function translates a model formula into a Stan model and samples with Hamiltonian Monte Carlo. The `warmup` iterations are used to tune the sampler, and the `iter` iterations are used to approximate the posterior.

@@ -1,14 +1,21 @@
----
-title: 'Information criteria'
-chapter: 6
-section: '6.4'
-slug: 'chapter-6/6-4'
-prev: 'chapter-6/6-3'
-next: 'chapter-6/6-5'
----
-
 ## 6.4 Information criteria
 
 Information criteria — WAIC and PSIS as tools for model comparison.
 
+<MathBlock>
+
+$$\text{WAIC} = -2(\text{lppd} - p_\text{WAIC})$$
+
+</MathBlock>
+
+### Core idea
+
+Information criteria such as WAIC estimate the expected log-pointwise-predictive-density of a model. Lower WAIC values indicate better out-of-sample prediction. They penalize overfitting by estimating the effective number of parameters.
+
+### R example
+
 <CodeRunner code={`waic(m6.3, m6.6, m6.7, m6.8)`} caption="R code 6.4" />
+
+### What the code does
+
+The `waic` function compares several fitted models by estimating their expected out-of-sample prediction accuracy. The model with the lowest WAIC is preferred, and differences larger than about 4 points are usually meaningful.

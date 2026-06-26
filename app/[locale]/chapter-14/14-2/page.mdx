@@ -1,12 +1,17 @@
----
-title: 'Missing data'
-chapter: 14
-section: '14.2'
-slug: 'chapter-14/14-2'
-prev: 'chapter-14/14-1'
-next: 'chapter-14/14-3'
----
-
 ## 14.2 Missing data
 
 Missing data — Bayesian imputation of missing values within the model.
+
+<MathBlock>
+
+$$y_i = \alpha + \beta x_i^* + \epsilon_i \quad \text{with} \quad x_i^* \sim \text{Normal}(x_i, \sigma_x)$$
+
+</MathBlock>
+
+### Core idea
+
+Bayesian models can impute missing values inside the model by treating them as additional parameters. The uncertainty about the missing values propagates naturally into the posterior distribution of the parameters of interest.
+
+### What the code does
+
+Instead of discarding rows with missing predictor values, the model treats the true values as latent variables. Each missing value is drawn from a distribution centered on the observed value, and the uncertainty flows through the rest of the model.

@@ -1,15 +1,18 @@
----
-title: 'Spurious association'
-chapter: 5
-section: '5.1'
-slug: 'chapter-5/5-1'
-prev: 'chapter-4/4-7'
-next: 'chapter-5/5-2'
----
-
 ## 5.1 Spurious association
 
 Spurious association — when bivariate relationships disappear or reverse when controlling for other variables.
+
+<MathBlock>
+
+$$D_i = \alpha + \beta_M M_i + \beta_A A_i + \epsilon_i$$
+
+</MathBlock>
+
+### Core idea
+
+Multiple regression allows us to estimate the association between two variables while controlling for others. The coefficient of a predictor tells us how the outcome changes when that predictor changes, holding the other predictors constant.
+
+### R example
 
 <CodeRunner
   code={`m5.3 <- quap(
@@ -25,3 +28,7 @@ Spurious association — when bivariate relationships disappear or reverse when 
 )`}
   caption="R code 5.1"
 />
+
+### What the code does
+
+The model includes both marriage rate and median age as predictors of divorce rate. The coefficient `bA` tells us the association between age and divorce when marriage rate is held constant, while `bM` tells us the association between marriage rate and divorce when age is held constant.

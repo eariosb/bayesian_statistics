@@ -1,17 +1,24 @@
----
-title: 'A Gaussian model of height'
-chapter: 4
-section: '4.3'
-slug: 'chapter-4/4-3'
-prev: 'chapter-4/4-2'
-next: 'chapter-4/4-4'
----
-
 ## 4.3 A Gaussian model of height
 
 A Gaussian model of height — fitting a simple normal distribution to data using quadratic approximation.
+
+<MathBlock>
+
+$$h_i \sim \text{Normal}(\mu, \sigma)$$
+
+</MathBlock>
+
+### Core idea
+
+The normal distribution is the natural reference distribution for measurements that are the sum of many small independent factors. A Gaussian model of height assumes that individual heights scatter around a mean with a standard deviation, and uses Bayes theorem to infer the parameters.
+
+### R example
 
 <CodeRunner
   code={`height <- rnorm(1e4, mean = 178, sd = 20)`}
   caption="R code 4.3"
 />
+
+### What the code does
+
+We simulate heights from a normal distribution with a mean of 178 cm and a standard deviation of 20 cm. This synthetic dataset lets us see how the data are generated before we fit a real model.

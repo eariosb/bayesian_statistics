@@ -28,6 +28,21 @@ async function getWebR(): Promise<WebRInstance> {
   return initPromise
 }
 
+async function evalRToString(
+  webr: WebRInstance,
+  code: string
+): Promise<string> {
+  if (typeof webr.evalRString === 'function') {
+    try {
+      return await webr.evalRString(code)
+    } catch {
+      // fall through to evalR
+    }
+  }
+  const result = await webr.evalR(code)
+  return String(result)
+}
+
 export function useWebR() {
   const [isReady, setIsReady] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -56,10 +71,7 @@ export function useWebR() {
 
       try {
         const webr = await getWebR()
-
-        const result = await webr.evalR(code)
-        const resultStr = String(result)
-
+        const resultStr = await evalRToString(webr, code)
         return { output: resultStr, error: null }
       } catch (err) {
         const errMsg =
@@ -82,8 +94,8 @@ export function useWebR() {
 
       try {
         const webr = await getWebR()
-        const result = (await webr.evalR(code)) as unknown
-        const lines = String(result).split('\n').filter(Boolean)
+        const resultStr = await evalRToString(webr, code)
+        const lines = resultStr.split('\n').filter(Boolean)
         return { output: lines, error: null }
       } catch (err) {
         const errMsg =
