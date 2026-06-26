@@ -1,0 +1,184 @@
+[
+  {
+    "chapter": 1,
+    "title": "The Golem of Prague",
+    "titleEs": "El Golem de Praga",
+    "sections": [
+      { "section": "1.1", "title": "Statistical golems", "titleEs": "Golems estadísticos", "slug": "chapter-1/1-1" },
+      { "section": "1.2", "title": "Statistical rethinking", "titleEs": "Repensamiento estadístico", "slug": "chapter-1/1-2" },
+      { "section": "1.3", "title": "Three tools for golem engineering", "titleEs": "Tres herramientas para la ingeniería de golems", "slug": "chapter-1/1-3" },
+      { "section": "1.4", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-1/1-4" }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "Small Worlds and Large Worlds",
+    "titleEs": "Mundos Pequeños y Mundos Grandes",
+    "sections": [
+      { "section": "2.1", "title": "The garden of forking data", "titleEs": "El jardín de los caminos que bifurcan", "slug": "chapter-2/2-1" },
+      { "section": "2.2", "title": "Building a model", "titleEs": "Construyendo un modelo", "slug": "chapter-2/2-2" },
+      { "section": "2.3", "title": "Components of the model", "titleEs": "Componentes del modelo", "slug": "chapter-2/2-3" },
+      { "section": "2.4", "title": "Making the model go", "titleEs": "Haciendo que el modelo funcione", "slug": "chapter-2/2-4" },
+      { "section": "2.5", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-2/2-5" },
+      { "section": "2.6", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-2/2-6" }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "Sampling the Imaginary",
+    "titleEs": "Muestreando lo Imaginario",
+    "sections": [
+      { "section": "3.1", "title": "Sampling from a grid-approximate posterior", "titleEs": "Muestreo desde una posterior aproximada por cuadrícula", "slug": "chapter-3/3-1" },
+      { "section": "3.2", "title": "Sampling to summarize", "titleEs": "Muestreo para resumir", "slug": "chapter-3/3-2" },
+      { "section": "3.3", "title": "Sampling to simulate prediction", "titleEs": "Muestreo para simular predicciones", "slug": "chapter-3/3-3" },
+      { "section": "3.4", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-3/3-4" },
+      { "section": "3.5", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-3/3-5" }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "Linear Models",
+    "titleEs": "Modelos Lineales",
+    "sections": [
+      { "section": "4.1", "title": "Why normal distributions are normal", "titleEs": "Por qué las distribuciones normales son normales", "slug": "chapter-4/4-1" },
+      { "section": "4.2", "title": "A language for describing models", "titleEs": "Un lenguaje para describir modelos", "slug": "chapter-4/4-2" },
+      { "section": "4.3", "title": "A Gaussian model of height", "titleEs": "Un modelo gaussiano de altura", "slug": "chapter-4/4-3" },
+      { "section": "4.4", "title": "Adding a predictor", "titleEs": "Añadiendo un predictor", "slug": "chapter-4/4-4" },
+      { "section": "4.5", "title": "Polynomial regression", "titleEs": "Regresión polinomial", "slug": "chapter-4/4-5" },
+      { "section": "4.6", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-4/4-6" },
+      { "section": "4.7", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-4/4-7" }
+    ]
+  },
+  {
+    "chapter": 5,
+    "title": "Multivariate Linear Models",
+    "titleEs": "Modelos Lineales Multivariados",
+    "sections": [
+      { "section": "5.1", "title": "Spurious association", "titleEs": "Asociación espuria", "slug": "chapter-5/5-1" },
+      { "section": "5.2", "title": "Masked relationship", "titleEs": "Relación enmascarada", "slug": "chapter-5/5-2" },
+      { "section": "5.3", "title": "When adding variables hurts", "titleEs": "Cuando añadir variables perjudica", "slug": "chapter-5/5-3" },
+      { "section": "5.4", "title": "Categorical variables", "titleEs": "Variables categóricas", "slug": "chapter-5/5-4" },
+      { "section": "5.5", "title": "Ordinary least squares and lm", "titleEs": "Mínimos cuadrados ordinarios y lm", "slug": "chapter-5/5-5" },
+      { "section": "5.6", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-5/5-6" },
+      { "section": "5.7", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-5/5-7" }
+    ]
+  },
+  {
+    "chapter": 6,
+    "title": "Overfitting, Regularization, and Information Criteria",
+    "titleEs": "Sobreajuste, Regularización y Criterios de Información",
+    "sections": [
+      { "section": "6.1", "title": "The problem with parameters", "titleEs": "El problema de los parámetros", "slug": "chapter-6/6-1" },
+      { "section": "6.2", "title": "Information theory and model performance", "titleEs": "Teoría de la información y rendimiento del modelo", "slug": "chapter-6/6-2" },
+      { "section": "6.3", "title": "Regularization", "titleEs": "Regularización", "slug": "chapter-6/6-3" },
+      { "section": "6.4", "title": "Information criteria", "titleEs": "Criterios de información", "slug": "chapter-6/6-4" },
+      { "section": "6.5", "title": "Using information criteria", "titleEs": "Uso de criterios de información", "slug": "chapter-6/6-5" },
+      { "section": "6.6", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-6/6-6" },
+      { "section": "6.7", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-6/6-7" }
+    ]
+  },
+  {
+    "chapter": 7,
+    "title": "Interactions",
+    "titleEs": "Interacciones",
+    "sections": [
+      { "section": "7.1", "title": "Building an interaction", "titleEs": "Construyendo una interacción", "slug": "chapter-7/7-1" },
+      { "section": "7.2", "title": "Symmetry of the linear interaction", "titleEs": "Simetría de la interacción lineal", "slug": "chapter-7/7-2" },
+      { "section": "7.3", "title": "Continuous interactions", "titleEs": "Interacciones continuas", "slug": "chapter-7/7-3" },
+      { "section": "7.4", "title": "Interactions in design formulas", "titleEs": "Interacciones en fórmulas de diseño", "slug": "chapter-7/7-4" },
+      { "section": "7.5", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-7/7-5" },
+      { "section": "7.6", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-7/7-6" }
+    ]
+  },
+  {
+    "chapter": 8,
+    "title": "Markov Chain Monte Carlo",
+    "titleEs": "Cadenas de Markov Monte Carlo",
+    "sections": [
+      { "section": "8.1", "title": "Good King Markov and His island kingdom", "titleEs": "El buen rey Markov y su reino insular", "slug": "chapter-8/8-1" },
+      { "section": "8.2", "title": "Markov chain Monte Carlo", "titleEs": "Cadenas de Markov Monte Carlo", "slug": "chapter-8/8-2" },
+      { "section": "8.3", "title": "Easy HMC: map2stan", "titleEs": "HMC fácil: map2stan", "slug": "chapter-8/8-3" },
+      { "section": "8.4", "title": "Care and feeding of your Markov chain", "titleEs": "Cuidado y alimentación de su cadena de Markov", "slug": "chapter-8/8-4" },
+      { "section": "8.5", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-8/8-5" },
+      { "section": "8.6", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-8/8-6" }
+    ]
+  },
+  {
+    "chapter": 9,
+    "title": "Big Entropy and the Generalized Linear Model",
+    "titleEs": "Gran Entropía y el Modelo Lineal Generalizado",
+    "sections": [
+      { "section": "9.1", "title": "Maximum entropy", "titleEs": "Entropía máxima", "slug": "chapter-9/9-1" },
+      { "section": "9.2", "title": "Generalized linear models", "titleEs": "Modelos lineales generalizados", "slug": "chapter-9/9-2" },
+      { "section": "9.3", "title": "Maximum entropy priors", "titleEs": "Priors de máxima entropía", "slug": "chapter-9/9-3" },
+      { "section": "9.4", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-9/9-4" }
+    ]
+  },
+  {
+    "chapter": 10,
+    "title": "Counting and Classification",
+    "titleEs": "Conteo y Clasificación",
+    "sections": [
+      { "section": "10.1", "title": "Binomial regression", "titleEs": "Regresión binomial", "slug": "chapter-10/10-1" },
+      { "section": "10.2", "title": "Poisson regression", "titleEs": "Regresión de Poisson", "slug": "chapter-10/10-2" },
+      { "section": "10.3", "title": "Other count regressions", "titleEs": "Otras regresiones de conteo", "slug": "chapter-10/10-3" },
+      { "section": "10.4", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-10/10-4" },
+      { "section": "10.5", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-10/10-5" }
+    ]
+  },
+  {
+    "chapter": 11,
+    "title": "Monsters and Mixtures",
+    "titleEs": "Monstruos y Mezclas",
+    "sections": [
+      { "section": "11.1", "title": "Ordered categorical outcomes", "titleEs": "Resultados categóricos ordinales", "slug": "chapter-11/11-1" },
+      { "section": "11.2", "title": "Zero-inflated outcomes", "titleEs": "Resultados con inflación de ceros", "slug": "chapter-11/11-2" },
+      { "section": "11.3", "title": "Over-dispersed outcomes", "titleEs": "Resultados sobredispersos", "slug": "chapter-11/11-3" },
+      { "section": "11.4", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-11/11-4" },
+      { "section": "11.5", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-11/11-5" }
+    ]
+  },
+  {
+    "chapter": 12,
+    "title": "Multilevel Models",
+    "titleEs": "Modelos Multinivel",
+    "sections": [
+      { "section": "12.1", "title": "Example: Multilevel tadpoles", "titleEs": "Ejemplo: Renacuajos multinivel", "slug": "chapter-12/12-1" },
+      { "section": "12.2", "title": "Varying effects and the underfitting/overfitting trade-off", "titleEs": "Efectos variables y el balance subajuste/sobreajuste", "slug": "chapter-12/12-2" },
+      { "section": "12.3", "title": "More than one type of cluster", "titleEs": "Más de un tipo de cluster", "slug": "chapter-12/12-3" },
+      { "section": "12.4", "title": "Multilevel posterior predictions", "titleEs": "Predicciones posteriores multinivel", "slug": "chapter-12/12-4" },
+      { "section": "12.5", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-12/12-5" },
+      { "section": "12.6", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-12/12-6" }
+    ]
+  },
+  {
+    "chapter": 13,
+    "title": "Adventures in Covariance",
+    "titleEs": "Aventuras en Covarianza",
+    "sections": [
+      { "section": "13.1", "title": "Varying slopes by construction", "titleEs": "Pendientes variables por construcción", "slug": "chapter-13/13-1" },
+      { "section": "13.2", "title": "Example: Admission decisions and gender", "titleEs": "Ejemplo: Decisiones de admisión y género", "slug": "chapter-13/13-2" },
+      { "section": "13.3", "title": "Example: Cross-classified chimpanzees with varying slopes", "titleEs": "Ejemplo: Chimpancés cruzados con pendientes variables", "slug": "chapter-13/13-3" },
+      { "section": "13.4", "title": "Continuous categories and the Gaussian process", "titleEs": "Categorías continuas y el proceso Gaussiano", "slug": "chapter-13/13-4" },
+      { "section": "13.5", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-13/13-5" },
+      { "section": "13.6", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-13/13-6" }
+    ]
+  },
+  {
+    "chapter": 14,
+    "title": "Missing Data and Other Opportunities",
+    "titleEs": "Datos Faltantes y Otras Oportunidades",
+    "sections": [
+      { "section": "14.1", "title": "Measurement error", "titleEs": "Error de medición", "slug": "chapter-14/14-1" },
+      { "section": "14.2", "title": "Missing data", "titleEs": "Datos faltantes", "slug": "chapter-14/14-2" },
+      { "section": "14.3", "title": "Summary", "titleEs": "Resumen", "slug": "chapter-14/14-3" },
+      { "section": "14.4", "title": "Practice", "titleEs": "Práctica", "slug": "chapter-14/14-4" }
+    ]
+  },
+  {
+    "chapter": 15,
+    "title": "Horoscopes",
+    "titleEs": "Horóscopos",
+    "sections": []
+  }
+]
