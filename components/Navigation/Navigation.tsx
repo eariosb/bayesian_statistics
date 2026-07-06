@@ -55,7 +55,8 @@ export function Navigation({ chapters, locale }: NavigationProps) {
         {chapters.map((ch) => {
           const isExpanded = expandedChapters.has(ch.chapter)
           const isActiveChapter = activeChapter === ch.chapter
-          const chapterTitle = locale === 'es' && ch.titleEs ? ch.titleEs : ch.title
+          const chapterTitle =
+            locale === 'es' && ch.titleEs ? ch.titleEs : ch.title
 
           return (
             <li key={ch.chapter}>
@@ -81,7 +82,7 @@ export function Navigation({ chapters, locale }: NavigationProps) {
                 </button>
               ) : (
                 <Link
-                  href={`/${locale}/${ch.chapter === 15 ? 'chapter-15' : ''}`}
+                  href={`/${locale}/chapter-${ch.chapter}`}
                   className={cn(
                     'flex w-full items-center gap-1 rounded-md px-sm py-1.5 text-left',
                     'text-sm font-medium transition-colors hover:bg-bg-secondary',

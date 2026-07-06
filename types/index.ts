@@ -21,6 +21,7 @@ export interface MDXFrontmatter {
   slug: string
   prev: string | null
   next: string | null
+  toc: boolean
 }
 
 export type Locale = 'en' | 'es'

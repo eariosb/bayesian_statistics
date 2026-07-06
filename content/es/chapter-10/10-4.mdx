@@ -1,0 +1,43 @@
+---
+title: '10.4 Resumen'
+chapter: 10
+section: '10.4'
+slug: 'chapter-10/10-4'
+prev: 'chapter-10/10-3'
+next: 'chapter-10/10-5'
+toc: true
+---
+
+## Capítulo 10 en revisión
+
+El Capítulo 10 aplicó GLM a **datos de conteo** — resultados binarios, resultados de conteo y las extensiones necesarias cuando los datos reales violan los supuestos estándar.
+
+Cubrimos:
+
+1. **Regresión binomial** (Sección 10.1): Enlace logit para resultados binarios y binomiales agregados. Los coeficientes son log-odds; interprete en la escala de probabilidad.
+
+2. **Regresión Poisson** (Sección 10.2): Enlace log para resultados de conteo. Use offsets para exposición variable. Siempre verifique sobredispersión (varianza > media).
+
+3. **Otras regresiones de conteo** (Sección 10.3): Binomial negativa para sobredispersión, Poisson con inflación de ceros para exceso de ceros, modelos de barrera para procesos de dos etapas. Elija basándose en el proceso generador de datos.
+
+## Fórmulas clave
+
+- **Enlace logit**: $\log\frac{p_i}{1-p_i} = \alpha + \beta x_i$
+- **Enlace log**: $\log(\lambda_i) = \alpha + \beta x_i$
+- **Offset**: $\log(\lambda_i) = \log(\text{exposición}_i) + \alpha + \beta x_i$
+- **Varianza binomial negativa**: $\text{Var}(y_i) = \lambda_i + \lambda_i^2 / \phi$
+- **ZIP**: $P(y=0) = \pi + (1-\pi)e^{-\lambda}$
+
+## Lecciones clave
+
+- La **verosimilitud debe coincidir** con el proceso generador de datos, o el modelo engañará.
+- La **sobredispersión** es la regla, no la excepción — siempre verifique.
+- Interprete los coeficientes en la **escala natural** (probabilidades, conteos), no en la escala del enlace.
+- Use **comprobaciones predictivas a posteriori** para verificar que el modelo reproduce las características clave.
+- Elija entre Poisson, BN, ZIP y barrera basándose en la **teoría**, no solo en el ajuste.
+
+<Rethinking>
+
+**La verosimilitud es el modelo.** En el Capítulo 10, la elección de la verosimilitud — binomial, Poisson, binomial negativa, ZIP, barrera — es la elección del modelo. Cada verosimilitud codifica supuestos diferentes sobre el proceso generador de datos. El predictor lineal y la función de enlace son los mismos; la verosimilitud es lo que cambia. Este es el poder del marco GLM: separa el modelo estructural (predictor lineal + enlace) del modelo estocástico (verosimilitud), permitiéndonos elegir cada uno independientemente. Pero este poder viene con responsabilidad: la verosimilitud debe coincidir con los datos. Si no coincide, ninguna cantidad de código inteligente salvará el modelo.
+
+</Rethinking>

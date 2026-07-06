@@ -1,10 +1,11 @@
-import { ChapterList } from '@/components/Navigation/ChapterList'
+import Image from 'next/image'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { LanguageToggle } from '@/components/LanguageToggle'
 import { MobileSidebar } from '@/components/Layout/MobileSidebar'
+import { Sidebar } from '@/components/Layout/Sidebar'
+import { Footer } from '@/components/Layout/Footer'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/types'
-import { getDictionary } from '@/lib/i18n/dictionaries'
 
 interface MainLayoutProps {
   locale: Locale
@@ -12,8 +13,6 @@ interface MainLayoutProps {
 }
 
 export function MainLayout({ locale, children }: MainLayoutProps) {
-  const dict = getDictionary(locale)
-
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -25,6 +24,13 @@ export function MainLayout({ locale, children }: MainLayoutProps) {
       <header className="bg-bg/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border px-md backdrop-blur lg:px-lg">
         <div className="flex items-center gap-md">
           <MobileSidebar locale={locale} />
+          <Image
+            src="/favicon.ico"
+            alt="Statistical Rethinking"
+            width={20}
+            height={20}
+            className="shrink-0"
+          />
           <span className="text-sm font-semibold text-text">
             Statistical Rethinking
           </span>
@@ -36,20 +42,17 @@ export function MainLayout({ locale, children }: MainLayoutProps) {
       </header>
 
       <div className="flex flex-1">
-        <aside
-          className="w-sidebar sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-y-auto border-r border-border lg:block"
-          aria-label={dict.tableOfContents}
-        >
-          <ChapterList locale={locale} />
-        </aside>
+        <Sidebar locale={locale} />
 
         <main
           id="main-content"
           className="flex-1 px-md py-lg lg:px-lg lg:py-xl"
         >
-          <div className="mx-auto max-w-content">{children}</div>
+          <div className="mx-auto max-w-4xl">{children}</div>
         </main>
       </div>
+
+      <Footer locale={locale} />
     </div>
   )
 }

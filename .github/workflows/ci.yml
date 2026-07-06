@@ -30,7 +30,7 @@ jobs:
         run: pnpm lint
 
       - name: Run tests
-        run: pnpm test -- --ci --passWithNoTests
+        run: pnpm exec jest --ci --passWithNoTests
 
       - name: Build
         run: pnpm build

@@ -104,3 +104,19 @@ body {
   background-color: var(--color-border);
   border-radius: 3px;
 }
+
+.sidebar-resize-handle {
+  position: relative;
+}
+
+.sidebar-resize-handle::before {
+  content: '';
+  position: absolute;
+  inset: 0 -3px;
+}
+
+.sidebar-resize-handle:hover,
+.sidebar-resize-handle.active {
+  background-color: var(--color-accent);
+  opacity: 0.5;
+}

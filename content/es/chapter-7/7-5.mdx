@@ -1,0 +1,37 @@
+---
+title: '7.5 Resumen'
+chapter: 7
+section: '7.5'
+slug: 'chapter-7/7-5'
+prev: 'chapter-7/7-4'
+next: 'chapter-7/7-6'
+toc: true
+---
+
+## Capítulo 7 en revisión
+
+El Capítulo 7 introdujo las **interacciones** — la forma en que el efecto de un predictor depende del valor de otro. Las interacciones son esenciales para capturar efectos dependientes del contexto.
+
+Cubrimos:
+
+1. **Construyendo una interacción** (Sección 7.1): El término de interacción $\beta_3 x_i z_i$ permite que la pendiente de $x$ dependa de $z$. Las interacciones deben incluirse cuando la teoría lo exige.
+
+2. **Simetría** (Sección 7.2): Las interacciones son simétricas — el efecto de $x$ depende de $z$ y viceversa. El mismo coeficiente gobierna ambas perspectivas.
+
+3. **Interacciones continuas** (Sección 7.3): Cuando ambos predictores son continuos, la interacción crea un plano retorcido. Centrar y graficar predicciones son esenciales para la interpretación.
+
+4. **Fórmulas de diseño** (Sección 7.4): El operador `*` de R incluye efectos principales e interacción; `:` incluye solo la interacción. La fórmula es una interfaz, no el modelo.
+
+## Lecciones clave
+
+- Las interacciones permiten que el efecto de una variable **dependa** de otra.
+- La pendiente de $x$ es $\beta_x + \beta_{xz} z$ — varía con $z$.
+- Las interacciones son **simétricas**: ambas variables se moderan mutuamente.
+- **Centre** los predictores y **grafique predicciones** para interpretar interacciones continuas.
+- Incluya interacciones cuando la **teoría** lo exige, no solo cuando sean significativas.
+
+<Rethinking>
+
+**Las interacciones son la puerta de entrada a la complejidad.** Hasta ahora, nuestros modelos asumían que cada predictor tiene un efecto constante. Las interacciones rompen este supuesto, permitiendo que el modelo capture la realidad de que los efectos dependen del contexto. Esta es la puerta de entrada a modelos más complejos — los modelos multinivel (Capítulo 12) permiten interacciones a nivel de grupo, y los modelos lineales generalizados (Capítulo 9) permiten interacciones con la función de enlace. La lección clave es: si su teoría dice que el efecto depende del contexto, debe modelar esa dependencia. El golem no lo hará por usted.
+
+</Rethinking>
