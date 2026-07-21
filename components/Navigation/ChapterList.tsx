@@ -4,10 +4,14 @@ import type { Chapter, Locale } from '@/types'
 
 interface ChapterListProps {
   locale: Locale
+  chapterFilter?: number[]
 }
 
-export function ChapterList({ locale }: ChapterListProps) {
-  const chapters = chaptersData as Chapter[]
+export function ChapterList({ locale, chapterFilter }: ChapterListProps) {
+  const allChapters = chaptersData as Chapter[]
+  const chapters = chapterFilter
+    ? allChapters.filter((ch) => chapterFilter.includes(ch.chapter))
+    : allChapters
 
   return <Navigation chapters={chapters} locale={locale} />
 }

@@ -3,6 +3,11 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { ChapterList } from '@/components/Navigation/ChapterList'
+import {
+  TrackToggle,
+  useTrack,
+  getTrackChapters,
+} from '@/components/Navigation/TrackToggle'
 import type { Locale } from '@/types'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 
@@ -24,6 +29,8 @@ export function Sidebar({ locale }: SidebarProps) {
   const [isResizing, setIsResizing] = useState(false)
   const startXRef = useRef(0)
   const startWidthRef = useRef(0)
+  const track = useTrack()
+  const trackChapters = getTrackChapters(track)
 
   useEffect(() => {
     try {
@@ -118,7 +125,8 @@ export function Sidebar({ locale }: SidebarProps) {
           </button>
         </div>
         <div className={collapsed ? 'hidden' : 'block'}>
-          <ChapterList locale={locale} />
+          <TrackToggle locale={locale} />
+          <ChapterList locale={locale} chapterFilter={trackChapters} />
         </div>
       </aside>
 

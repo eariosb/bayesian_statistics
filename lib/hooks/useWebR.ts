@@ -12,6 +12,7 @@ type WebRInstance = {
 
 let webrInstance: WebRInstance | null = null
 let initPromise: Promise<WebRInstance> | null = null
+let rethinkingInstalled = false
 
 async function getWebR(): Promise<WebRInstance> {
   if (webrInstance) return webrInstance
@@ -26,6 +27,24 @@ async function getWebR(): Promise<WebRInstance> {
   })()
 
   return initPromise
+}
+
+async function installRethinking(webr: WebRInstance): Promise<void> {
+  if (rethinkingInstalled) return
+  rethinkingInstalled = true
+  try {
+    await evalRToString(webr, 'webr::install("coda")')
+    await evalRToString(webr, 'webr::install("mvtnorm")')
+    await evalRToString(webr, 'webr::install("loo")')
+    await evalRToString(webr, 'webr::install("dagitty")')
+    await evalRToString(webr, 'webr::install("shape")')
+    await evalRToString(
+      webr,
+      'webr::install_github("rmcelreath/rethinking@slim")'
+    )
+  } catch {
+    rethinkingInstalled = false
+  }
 }
 
 async function evalRToString(
@@ -109,6 +128,47 @@ export function useWebR() {
     []
   )
 
+  const loadDataset = useCallback(
+    async (name: string): Promise<{ error: string | null }> => {
+      try {
+        const webr = await getWebR()
+        const response = await fetch(`/data/${name}.csv`)
+        if (!response.ok) {
+          return { error: `Dataset ${name}.csv not found` }
+        }
+        const csvText = await response.text()
+        await evalRToString(
+          webr,
+          `${name} <- read.csv(text="${csvText.replace(/"/g, '\\"').replace(/\n/g, '\\n')}")`
+        )
+        return { error: null }
+      } catch (err) {
+        const errMsg =
+          err instanceof Error ? err.message : `Failed to load dataset ${name}`
+        setError(errMsg)
+        return { error: errMsg }
+      }
+    },
+    []
+  )
+
+  const loadRethinking = useCallback(async (): Promise<{
+    error: string | null
+  }> => {
+    try {
+      const webr = await getWebR()
+      await installRethinking(webr)
+      return { error: null }
+    } catch (err) {
+      const errMsg =
+        err instanceof Error
+          ? err.message
+          : 'Failed to install rethinking package'
+      setError(errMsg)
+      return { error: errMsg }
+    }
+  }, [])
+
   return {
     isReady,
     isLoading,
@@ -116,5 +176,7 @@ export function useWebR() {
     init,
     evalR,
     evalRStrings,
+    loadDataset,
+    loadRethinking,
   }
 }

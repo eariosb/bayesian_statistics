@@ -4,7 +4,9 @@ import { usePathname } from 'next/navigation'
 import { Breadcrumbs } from '@/components/Layout/Breadcrumbs'
 import { Pagination } from '@/components/Layout/Pagination'
 import { TableOfContents } from '@/components/Content/TableOfContents'
+import { VideoLecture } from '@/components/Content/VideoLecture'
 import chaptersData from '@/lib/content/chapters.json'
+import { getVideoForSlug } from '@/lib/content/videos'
 import type { Chapter, Locale, Section } from '@/types'
 import type { ReactNode } from 'react'
 
@@ -71,6 +73,9 @@ export function SectionShell({ children }: { children: ReactNode }) {
       : next.title
     : undefined
 
+  const video = getVideoForSlug(slug)
+  const videoTitle = locale === 'es' ? video?.titleEs : video?.title
+
   return (
     <div className="flex gap-xl">
       <article className="prose prose-stone max-w-none flex-1 dark:prose-invert">
@@ -83,6 +88,13 @@ export function SectionShell({ children }: { children: ReactNode }) {
         <h1 className="text-2xl font-bold text-text">
           {sec.section} {sectionTitle}
         </h1>
+        {video && (
+          <VideoLecture
+            youtubeId={video.youtubeId}
+            title={videoTitle}
+            locale={locale}
+          />
+        )}
         {children}
         <Pagination
           locale={locale}

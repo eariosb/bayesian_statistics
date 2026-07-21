@@ -3,6 +3,11 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { ChapterList } from '@/components/Navigation/ChapterList'
+import {
+  TrackToggle,
+  useTrack,
+  getTrackChapters,
+} from '@/components/Navigation/TrackToggle'
 import type { Locale } from '@/types'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 
@@ -13,6 +18,8 @@ interface MobileSidebarProps {
 export function MobileSidebar({ locale }: MobileSidebarProps) {
   const [open, setOpen] = useState(false)
   const dict = getDictionary(locale)
+  const track = useTrack()
+  const trackChapters = getTrackChapters(track)
 
   return (
     <>
@@ -47,7 +54,10 @@ export function MobileSidebar({ locale }: MobileSidebarProps) {
                 <X size={20} />
               </button>
             </div>
-            <ChapterList locale={locale} />
+            <div className="p-md">
+              <TrackToggle locale={locale} />
+            </div>
+            <ChapterList locale={locale} chapterFilter={trackChapters} />
           </aside>
         </div>
       )}
